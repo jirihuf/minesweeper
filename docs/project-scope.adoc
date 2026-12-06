@@ -1,0 +1,162 @@
+= Minesweeper – Project Scope
+:revnumber: 1.0
+:revdate: 2026-12-06
+:revremark: Approved
+
+== 1. Purpose
+
+This document defines the scope and boundaries of the Minesweeper project.
+
+It identifies the product functionality, technical boundaries, project deliverables, and explicitly excluded capabilities.
+
+The scope is based on the approved Project Charter.
+
+== 2. Product Overview
+
+The product will be a single-player, browser-based implementation of the classic Minesweeper game.
+
+Players will be able to select a predefined difficulty level, play a game, track their results, and retain personal statistics between browser sessions.
+
+The application will be publicly accessible through GitHub Pages.
+
+== 3. In-Scope Functionality
+
+=== 3.1. Core Gameplay
+
+The application will support:
+
+* Three predefined difficulty levels:
+** Beginner: 9 × 9 board with 10 mines.
+** Intermediate: 16 × 16 board with 40 mines.
+** Expert: 30 × 16 board with 99 mines.
+* Minefield generation.
+* Revealing individual cells.
+* Displaying adjacent mine counts.
+* Placing and removing flags.
+* Automatically revealing neighbouring empty cells.
+* Detecting win and loss conditions.
+* Restarting a game.
+* A safe first move.
+* A game timer.
+* A remaining-mine counter.
+
+=== 3.2. Player Experience
+
+The application will provide:
+
+* A game setup area.
+* Clear difficulty selection.
+* Visual feedback for game actions and results.
+* Clear indication of game status.
+* A consistent and polished visual design.
+* A responsive layout adapting to desktop, laptop, and mobile browser screen sizes.
+
+Mouse interaction will be the supported input method for the initial release.
+
+Responsive layout does not imply full mobile interaction support.
+
+=== 3.3. Statistics and Persistent Storage
+
+The application will provide:
+
+* Best completion times for each difficulty level.
+* A total games-played counter.
+* A games-won counter.
+* A win-rate statistic.
+* Persistent storage between browser sessions.
+* An option to reset stored statistics.
+
+The initial implementation will use browser local storage.
+
+Stored data will be local to the browser and device. Synchronization between devices is not included.
+
+=== 3.4. Technical Quality
+
+The project will include:
+
+* Automated unit tests for important game logic.
+* End-to-end tests for critical user journeys.
+* Basic error handling and validation of stored data.
+* A production build.
+* Automated checks using GitHub Actions.
+* Public deployment using GitHub Pages.
+* Basic user documentation.
+
+== 4. Out of Scope
+
+The following capabilities are excluded from the initial release:
+
+* User registration and authentication.
+* Cloud synchronization.
+* Online leaderboards.
+* Multiplayer functionality.
+* Backend services and server-side databases.
+* Native mobile applications.
+* Custom difficulty levels and user-defined board dimensions.
+* Touch controls.
+* Keyboard controls.
+* Achievement and reward systems.
+* Multiple visual themes.
+* Sound effects and music.
+
+Excluded features may be reconsidered as future enhancements, subject to project priorities and available capacity.
+
+== 5. Technical and Platform Boundaries
+
+* The application will be a client-side web application.
+* HTML, CSS, and JavaScript will be used.
+* Vite will provide the development server and production build.
+* npm will manage project dependencies.
+* Vitest will be used for unit testing.
+* Playwright will be used for end-to-end testing.
+* GitHub will host the source code.
+* GitHub Actions will automate selected development checks and deployment.
+* GitHub Pages will host the published application.
+* Browser local storage will be used for persistent player statistics.
+
+The initial implementation will not require a backend or external database.
+
+== 6. Project Deliverables
+
+The project is expected to produce:
+
+. A functional Minesweeper web application.
+. A public GitHub repository containing the source code.
+. A public deployment of the application.
+. Automated tests and a repeatable build process.
+. Project documentation in AsciiDoc format.
+. A documented project management lifecycle in OpenProject.
+. A final project retrospective and portfolio presentation.
+
+== 7. Assumptions and Constraints
+
+* The project is developed by a two-collaborator setup consisting of the Project Owner and an AI Development Partner.
+* The expected working capacity is approximately 4–6 hours per week.
+* The project duration is estimated at 4–6 months.
+* The project should avoid unnecessary costs and infrastructure.
+* The initial target is desktop and laptop web browsers, with a responsive layout for smaller screens.
+* Mouse interaction is the supported input method for the initial release.
+* Persistent statistics are stored locally in the browser.
+* Project documentation will be written in English using AsciiDoc.
+* Project management will initially be handled in a locally hosted OpenProject Community Edition instance.
+
+== 8. Scope Change Management
+
+Changes to the agreed scope will be evaluated before implementation.
+
+Each proposed change should be assessed in terms of:
+
+* Value to the product or learning objectives.
+* Development effort and complexity.
+* Impact on the estimated timeline.
+* Impact on existing requirements and technical design.
+
+Approved changes will be reflected in the relevant project documentation and backlog.
+
+== 9. Approval
+
+This document establishes the initial product and project boundaries.
+
+Detailed functional and non-functional requirements will be defined during the requirements analysis phase.
+
+**Document status:** Approved by the Project Owner.
