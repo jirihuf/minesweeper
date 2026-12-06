@@ -1,0 +1,262 @@
+
+= Minesweeper – Project Charter
+:doctype: book
+:toc:
+:toclevels: 2
+:revnumber: 1.0
+:revdate: 2026-12-06
+:revremark: Approved
+
+[.text-center]
+*A Personal Software Development and Project Management Project*
+
+[cols="1,3",options="header"]
+|===
+|Attribute |Value
+
+|Project status
+|Approved
+
+|Project owner
+|Human – Project Owner and Developer
+
+|Development partner
+|ChatGPT – AI Development Partner
+
+|Estimated duration
+|4–6 months
+
+|Estimated capacity
+|4–6 hours per week
+
+|Project approach
+|Iterative, Scrum-inspired
+|===
+
+== 1. Project Vision
+
+Build a complete, browser-based Minesweeper game while developing practical software engineering and project management skills through a realistic, documented software development lifecycle.
+
+The project has two equally important purposes:
+
+* Delivering a functional software product.
+* Demonstrating the ability to plan, manage, develop, test, and deliver a software project.
+
+The project will also serve as a professional portfolio example.
+
+== 2. Project Objectives
+
+=== 2.1. Software Development
+
+Develop practical programming skills and gain experience with the software development lifecycle.
+
+By the end of the project, the Project Owner should be able to:
+
+* Understand and work with HTML, CSS, and JavaScript.
+* Understand the application's structure and basic architecture.
+* Independently implement and modify simple application features.
+* Understand and write automated tests.
+* Use Git and GitHub as part of a development workflow.
+* Explain the application's technical design and key implementation decisions.
+
+=== 2.2. Project Management
+
+Gain practical experience in planning and managing a software development project.
+
+The project should demonstrate the ability to:
+
+* Define project objectives, scope, and requirements.
+* Create and prioritize a product backlog.
+* Plan and manage iterative development.
+* Track progress and manage changes.
+* Identify and manage risks and defects.
+* Plan testing, releases, and project closure.
+* Use OpenProject to manage the project lifecycle.
+
+=== 2.3. Professional Portfolio
+
+Deliver a publicly accessible application and supporting project documentation that can be presented during professional job interviews.
+
+The project should demonstrate both technical understanding and practical project management capabilities.
+
+== 3. Product Scope
+
+The product will be a complete, browser-based implementation of the classic Minesweeper game.
+
+=== 3.1. Core Gameplay
+
+The planned gameplay capabilities include:
+
+* Generating a minefield.
+* Revealing cells and displaying adjacent mine counts.
+* Placing and removing flags.
+* Detecting win and loss conditions.
+* Restarting a game.
+* Supporting multiple difficulty levels.
+* Displaying a timer and remaining-mine counter.
+* Ensuring the first move is safe.
+* Automatically revealing adjacent empty areas where appropriate.
+
+=== 3.2. Statistics and Persistent Storage
+
+The application will provide basic player statistics and persistent storage.
+
+Planned capabilities include:
+
+* Saving best completion times for each difficulty level.
+* Tracking the number of games played and won.
+* Retaining personal statistics between browser sessions.
+* Providing a way to view and reset stored statistics.
+
+The initial implementation will use browser-based local storage.
+
+Server-side storage, user accounts, and synchronization between devices are not part of the initial scope.
+
+=== 3.3. User Experience
+
+The application should:
+
+* Provide a clear and intuitive interface.
+* Support common desktop browsers.
+* Include appropriate visual feedback for game actions and results.
+* Deliver a polished and consistent visual design.
+
+== 4. Technical Approach
+
+The initial technology stack is:
+
+[cols="1,2"]
+|===
+|Technology |Purpose
+
+|HTML
+|Application structure
+
+|CSS
+|Visual design and layout
+
+|JavaScript
+|Application logic and interactivity
+
+|Vite
+|Development server and production build
+
+|npm
+|Package management
+
+|Vitest
+|Unit testing
+
+|Playwright
+|End-to-end testing
+
+|Git
+|Version control
+
+|GitHub
+|Source code hosting and collaboration
+
+|GitHub Actions
+|Continuous integration and deployment automation
+
+|GitHub Pages
+|Application hosting
+|===
+
+The project will initially avoid frontend frameworks and unnecessary backend complexity.
+
+== 5. Project Management Approach
+
+The project will use an iterative, Scrum-inspired approach adapted to a small two-collaborator setup.
+
+OpenProject Community Edition will be used for:
+
+* Project planning and scheduling.
+* Product backlog management.
+* Work package tracking.
+* Progress monitoring.
+* Risk and issue management.
+* Project documentation and retrospectives.
+
+The project will be divided into manageable development iterations, with regular planning, reviews, and retrospectives.
+
+The process will remain lightweight and proportionate to the project's size.
+
+== 6. Roles and Responsibilities
+
+=== 6.1. Project Owner – Human
+
+The Project Owner:
+
+* Owns the project and makes final decisions.
+* Defines priorities and approves deliverables.
+* Learns and performs implementation work.
+* Reviews and accepts project outputs.
+* Is responsible for the overall project outcome.
+
+=== 6.2. AI Development Partner – ChatGPT
+
+The AI Development Partner:
+
+* Provides programming instruction and technical guidance.
+* Assists with design, implementation, and troubleshooting.
+* Supports project planning and documentation.
+* Assists with test design and code review.
+* Provides recommendations and explains technical alternatives.
+
+AI assistance will be used transparently and documented where relevant.
+
+The Project Owner remains responsible for understanding, reviewing, and accepting the resulting work.
+
+== 7. Constraints and Assumptions
+
+* The project is a personal learning and portfolio initiative.
+* The expected working capacity is approximately 4–6 hours per week.
+* The estimated duration is 4–6 months and is not a fixed deadline.
+* The project should avoid unnecessary costs.
+* The application should be publicly accessible.
+* Source code and portfolio documentation will be maintained in a public GitHub repository.
+* Project management will initially be handled in a locally hosted OpenProject Community Edition instance.
+* Project documentation will be written in English using AsciiDoc.
+* Communication and learning discussions between the Project Owner and AI Development Partner may be conducted in Czech.
+
+== 8. Out of Scope – Initial Release
+
+The following capabilities are excluded from the initial project scope:
+
+* User registration and authentication.
+* Server-side database and cloud synchronization.
+* Multiplayer functionality.
+* Online leaderboards shared between players.
+* Native mobile applications.
+* Backend services.
+
+These items may be reconsidered as future enhancements if justified by the project objectives.
+
+== 9. Success Criteria
+
+The project will be considered successful when:
+
+* A complete and playable Minesweeper application is publicly available.
+* Core gameplay works as specified.
+* Player statistics persist between browser sessions.
+* Automated tests cover important application functionality.
+* A repeatable build and deployment process is established.
+* The source code and project documentation are available on GitHub.
+* The project lifecycle is documented in OpenProject.
+* The Project Owner can explain the implementation, testing strategy, technical decisions, and project management process.
+* The Project Owner can demonstrate what was implemented independently and where AI assistance was used.
+
+== 10. Estimated Timeline
+
+The initial planning estimate is 4–6 months, based on approximately 4–6 hours of work per week.
+
+The timeline will be refined during requirements analysis and project planning.
+
+== 11. Project Approval
+
+This Project Charter establishes the initial direction, objectives, and scope of the project.
+
+Detailed requirements, priorities, and implementation plans will be defined in subsequent project phases.
+
+The Project Charter has been reviewed and approved by the Project Owner.

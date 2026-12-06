@@ -1,0 +1,18 @@
+= Minesweeper
+
+A browser-based Minesweeper game developed as a
+software development and project management learning project.
+
+== Project Objectives
+
+* Develop practical software engineering skills.
+* Gain hands-on project management experience.
+* Deliver a complete and publicly accessible game.
+
+== Documentation
+
+Project documentation is maintained in the `docs/` directory.
+
+== Status
+
+Project initiation completed.
