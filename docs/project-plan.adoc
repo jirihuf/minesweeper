@@ -1,0 +1,396 @@
+= Minesweeper – Project Plan
+:revnumber: 0.1
+:revdate: 2026-12-09
+:revremark: Initial draft
+
+== 1. Purpose
+
+This document describes the overall plan for the Minesweeper project, from initial preparation through development, testing, deployment, and project closure.
+
+It provides a high-level roadmap, identifies the major project phases and milestones, and establishes the intended order of work.
+
+Detailed tasks, estimates, assignments, and progress tracking will be maintained in OpenProject.
+
+This document is intended to be a living project document and will be updated when significant changes to the project approach or schedule are approved.
+
+== 2. Project Objectives
+
+The project has two equally important objectives:
+
+* Develop practical software development skills by building a complete browser-based Minesweeper application.
+* Gain practical experience with project management by planning, organizing, executing, monitoring, and closing a software development project.
+
+The finished application should be suitable for presentation as a professional portfolio project.
+
+The project should demonstrate not only a working application, but also a structured and documented software development lifecycle.
+
+== 3. Project Approach
+
+=== 3.1. Development Approach
+
+The project will follow an incremental development approach.
+
+The application will be developed in manageable increments rather than implemented all at once.
+
+Each increment should produce a working and verifiable improvement to the application.
+
+The project will emphasize:
+
+* Understanding requirements before implementation.
+* Designing and reviewing technical solutions before committing to them.
+* Testing important functionality throughout development.
+* Maintaining clear documentation.
+* Using version control consistently.
+* Automating repeatable development and verification activities.
+* Reviewing progress and adjusting the plan when necessary.
+
+=== 3.2. Collaboration
+
+The project will be developed by a two-collaborator setup:
+
+* Project Owner – responsible for decisions, approvals, project direction, and learning.
+* AI Development Partner – provides technical guidance, explanations, implementation assistance, review, and project management support.
+
+The Project Owner retains responsibility for approving requirements, technical decisions, scope changes, and deliverables.
+
+AI assistance will be used transparently and documented where relevant.
+
+=== 3.3. Working Capacity
+
+The expected working capacity is approximately 4–6 hours per week.
+
+The overall project duration is estimated at 4–6 months.
+
+These figures are planning estimates, not fixed deadlines. The actual duration may change depending on learning progress, technical complexity, and available time.
+
+== 4. Project Phases
+
+=== Phase 1 – Project Initiation and Setup
+
+Objective::
+
+Establish the project foundation, agree on its purpose and boundaries, and prepare the tools and working environment.
+
+Activities::
+
+* Define project objectives and success criteria.
+* Create and approve the Project Charter.
+* Define and approve the initial Project Scope.
+* Establish the GitHub repository.
+* Create the initial documentation structure.
+* Establish the project management environment in OpenProject.
+* Define the collaboration and working approach.
+
+Deliverables::
+
+* Approved Project Charter.
+* Approved Project Scope.
+* GitHub repository.
+* Initial project documentation.
+* OpenProject environment.
+
+Exit criteria::
+
+The project has an agreed purpose, scope, working approach, and basic tooling.
+
+Status:: Completed, except for any remaining project management environment setup.
+
+=== Phase 2 – Requirements Analysis and Planning
+
+Objective::
+
+Translate the approved scope into detailed, testable requirements and prepare the development backlog.
+
+Activities::
+
+* Define functional requirements.
+* Identify non-functional requirements.
+* Define acceptance criteria.
+* Identify important edge cases and exceptional situations.
+* Define the initial testing strategy.
+* Identify major technical and implementation risks.
+* Break requirements into epics, features, and user stories.
+* Prioritize the initial development backlog.
+* Estimate and organize the work in OpenProject.
+
+Deliverables::
+
+* Functional Requirements document.
+* Non-Functional Requirements document, if maintained separately.
+* Acceptance Criteria.
+* Initial test strategy.
+* Initial product backlog.
+* Initial risk register.
+
+Exit criteria::
+
+The initial release requirements are sufficiently clear and testable to support design and implementation planning.
+
+=== Phase 3 – Solution Design and Technical Preparation
+
+Objective::
+
+Define the technical structure and user experience before substantial implementation begins.
+
+Activities::
+
+* Define the application architecture.
+* Identify the main application components and their responsibilities.
+* Design the game state model and core data structures.
+* Define the board generation and game logic approach.
+* Design the user interface and responsive layout.
+* Define the leaderboard data structure and local persistence approach.
+* Establish the initial project structure and coding conventions.
+* Configure the development environment.
+* Set up the development and testing tools.
+* Prepare the initial CI workflow.
+
+Technology baseline::
+
+* HTML, CSS, and vanilla JavaScript.
+* Vite for development and production builds.
+* npm for dependency management.
+* Vitest for unit testing.
+* Playwright for end-to-end testing.
+* Git and GitHub for version control.
+* GitHub Actions for automation.
+* GitHub Pages for deployment.
+
+Deliverables::
+
+* Documented application architecture.
+* Initial UI design or wireframes.
+* Defined data structures and technical decisions.
+* Working development environment.
+* Initial automated build and verification setup.
+
+Exit criteria::
+
+The technical approach is understood, the development environment works, and implementation can begin in a controlled manner.
+
+=== Phase 4 – Implementation
+
+Objective::
+
+Build the application incrementally according to the approved requirements and design.
+
+The implementation will be divided into manageable development increments.
+
+Indicative implementation order::
+
+. Project foundation and application shell.
+. Board representation and cell rendering.
+. Minefield generation and first-click safety.
+. Cell revelation and empty-area expansion.
+. Flag placement and removal.
+. Game lifecycle, win/loss detection, and restart.
+. Timer and remaining-mine counter.
+. Difficulty selection and responsive layout.
+. Local leaderboards and qualifying-result handling.
+. High Scores popup and its interaction with the game timer.
+. Final visual refinement and usability improvements.
+
+Activities::
+
+* Implement prioritized user stories.
+* Write and maintain automated tests.
+* Use test-driven development where appropriate, particularly for core game logic.
+* Perform code reviews and refactoring.
+* Update documentation when implementation decisions change.
+* Demonstrate completed functionality against acceptance criteria.
+* Maintain the development backlog and track progress in OpenProject.
+
+Deliverables::
+
+* Incrementally developed application.
+* Automated unit tests.
+* Automated end-to-end tests.
+* Updated technical documentation.
+* Demonstrable working software.
+
+Exit criteria::
+
+All mandatory initial-release functionality has been implemented and is ready for final verification.
+
+=== Phase 5 – Verification and Quality Assurance
+
+Objective::
+
+Verify that the application satisfies its requirements and is sufficiently reliable for public release.
+
+Activities::
+
+* Execute automated unit tests.
+* Execute automated end-to-end tests.
+* Perform manual exploratory testing.
+* Verify all acceptance criteria.
+* Test important edge cases and game state transitions.
+* Verify leaderboard ordering, persistence, and tie-breaking.
+* Verify timer behaviour during dialogs and popups.
+* Test responsive layouts and supported browser environments.
+* Identify, prioritize, and resolve defects.
+* Perform regression testing after fixes.
+
+Deliverables::
+
+* Test cases and execution results.
+* Documented defects and their resolution.
+* Verification evidence.
+* Release candidate.
+
+Exit criteria::
+
+All mandatory requirements have been verified, critical defects have been resolved, and the release candidate is considered ready for deployment.
+
+=== Phase 6 – CI/CD, Deployment, and Release
+
+Objective::
+
+Publish the application and establish a repeatable deployment process.
+
+Activities::
+
+* Finalize GitHub Actions workflows.
+* Automate the required build and test checks.
+* Configure deployment to GitHub Pages.
+* Perform a production build.
+* Deploy the application.
+* Verify the deployed application in a production-like environment.
+* Verify that persistent leaderboard functionality works in the deployed application.
+* Prepare release documentation.
+
+Deliverables::
+
+* Automated CI workflow.
+* Automated deployment workflow.
+* Publicly accessible Minesweeper application.
+* Release documentation.
+
+Exit criteria::
+
+The application is publicly accessible, the deployment process is repeatable, and the released version has been verified.
+
+=== Phase 7 – Project Closure and Portfolio Preparation
+
+Objective::
+
+Close the project in a structured manner and prepare its results for professional presentation.
+
+Activities::
+
+* Review the original project objectives and success criteria.
+* Evaluate the delivered functionality against the approved scope.
+* Review the project schedule, effort, and major deviations.
+* Review the development and testing approach.
+* Evaluate the project management process.
+* Document lessons learned.
+* Conduct a final project retrospective.
+* Prepare a portfolio presentation.
+* Identify possible future enhancements.
+
+Deliverables::
+
+* Final project retrospective.
+* Project closure summary.
+* Portfolio presentation.
+* Documented list of potential future improvements.
+
+Exit criteria::
+
+The project has been formally reviewed and closed, and its results are ready to be presented as a portfolio project.
+
+== 5. Project Milestones
+
+The following milestones represent major checkpoints in the project.
+
+[cols="1,2,2,1",options="header"]
+|===
+|Milestone |Description |Expected outcome |Status
+
+|M1 |Project initiation |Charter and initial scope approved |Completed
+|M2 |Requirements baseline |Requirements and acceptance criteria approved |In progress
+|M3 |Technical design |Architecture and development environment ready |Planned
+|M4 |Core gameplay |Complete basic Minesweeper gameplay |Planned
+|M5 |Feature completion |All mandatory initial-release features implemented |Planned
+|M6 |Quality verification |Requirements verified and release candidate ready |Planned
+|M7 |Public release |Application deployed to GitHub Pages |Planned
+|M8 |Project closure |Retrospective and portfolio presentation completed |Planned
+|===
+
+Milestones will be refined as the project progresses.
+
+== 6. Project Management and Monitoring
+
+OpenProject will be used to organize and monitor project work.
+
+The project will use a lightweight, structured workflow inspired by agile development practices.
+
+The following activities will be performed as appropriate:
+
+* Maintain a prioritized backlog.
+* Break larger deliverables into manageable work items.
+* Estimate effort and track actual progress.
+* Organize implementation into development iterations.
+* Review completed work.
+* Reflect on the development process and identify improvements.
+* Track risks, issues, and scope changes.
+
+The project plan and backlog will be reviewed regularly.
+
+The planning approach should remain proportional to the size of the project and should not introduce unnecessary administrative overhead.
+
+== 7. Testing Strategy
+
+Testing will be considered throughout development rather than postponed until implementation is complete.
+
+The intended approach is:
+
+* Define requirements and acceptance criteria before implementation.
+* Design tests for important functionality before or alongside implementation.
+* Apply test-driven development where it provides clear learning or quality benefits.
+* Use automated unit tests for isolated game logic.
+* Use end-to-end tests for critical player journeys.
+* Perform manual testing for usability, visual behaviour, and exploratory scenarios.
+* Run regression tests when existing functionality is changed.
+
+The exact test organization and coverage targets will be defined during requirements analysis and technical design.
+
+== 8. Scope and Change Management
+
+The approved Project Scope defines the boundaries of the initial release.
+
+Any proposed change will be evaluated before implementation.
+
+The evaluation will consider:
+
+* Product and learning value.
+* Development effort and complexity.
+* Schedule impact.
+* Impact on existing requirements and technical design.
+* Testing and maintenance implications.
+
+Approved changes will be reflected in the relevant documentation and backlog.
+
+Features explicitly assigned to future iterations will not automatically become part of the initial release.
+
+== 9. Future Iterations
+
+The initial release is the primary delivery target.
+
+Potential future enhancements include:
+
+* Game localization and language selection.
+* Chording.
+* Saving and restoring unfinished games.
+* Shared online leaderboards.
+* Additional gameplay and presentation features.
+
+These enhancements will be evaluated after the initial release. Their inclusion, priority, and scope will be decided separately.
+
+== 10. Approval
+
+This document establishes the initial high-level project roadmap.
+
+Detailed activities, estimates, and work assignments will be maintained in OpenProject.
+
+**Document status:** Initial draft – pending approval.
