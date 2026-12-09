@@ -1,0 +1,314 @@
+= Minesweeper – Functional Requirements
+:revnumber: 0.1
+:revdate: 2026-12-09
+:revremark: Approved
+
+== 1. Purpose
+
+This document defines the functional requirements for Minesweeper, a browser-based Minesweeper application.
+
+It translates the approved Project Scope into specific, testable descriptions of application behaviour.
+
+The requirements describe the expected behaviour of the initial release. Detailed acceptance criteria and test cases will be developed based on these requirements.
+
+== 2. Requirement Conventions
+
+Each requirement has a unique identifier.
+
+The following prefixes are used:
+
+* GAME – Game lifecycle and gameplay.
+* BOARD – Board generation and cell behaviour.
+* TIMER – Game timer.
+* SCORE – Best scores and leaderboard functionality.
+* UI – User interface and interactions.
+* TECH – Technical and implementation-related requirements.
+
+Unless explicitly marked otherwise, requirements in this document are mandatory for the initial release.
+
+== 3. Game Configuration and Lifecycle
+
+=== 3.1. Difficulty Levels
+
+GAME-001:: The system shall provide three predefined difficulty levels:
++
+[cols="1,1,1,1",options="header"]
+|===
+|Difficulty |Width |Height |Mines
+
+|Beginner |9 |9 |10
+|Intermediate |16 |16 |40
+|Expert |30 |16 |99
+|===
+
+GAME-002:: The system shall allow the player to select a difficulty level before and during gameplay.
+
+GAME-003:: The system shall display the board dimensions and mine count corresponding to the selected difficulty.
+
+=== 3.2. Game States
+
+GAME-004:: The system shall support the following game states:
+
+* Ready – the board is displayed, but no cell has been revealed.
+* In Progress – the first cell has been revealed and the game has not ended.
+* Won – all non-mine cells have been revealed.
+* Lost – the player has revealed a mine.
+
+GAME-005:: A newly created game shall initially enter the Ready state.
+
+GAME-006:: The system shall start a game only when the player successfully reveals the first eligible cell.
+
+GAME-007:: Placing or removing flags while the game is in the Ready state shall not start the game.
+
+GAME-008:: The system shall not start a game when the player attempts to reveal a flagged cell.
+
+=== 3.3. Restarting a Game
+
+GAME-009:: The system shall provide a restart action that creates a new game using the currently selected difficulty.
+
+GAME-010:: Restarting a game in the Ready, Won, or Lost state shall not require confirmation.
+
+GAME-011:: Restarting a game in the In Progress state shall require explicit confirmation before the current game is discarded.
+
+GAME-012:: When a restart confirmation dialog is displayed, the game timer shall pause immediately.
+
+GAME-013:: If the player confirms the restart, the system shall discard the current game and create a new game at the same difficulty in the Ready state.
+
+GAME-014:: If the player cancels the restart, the system shall retain the current board and game progress. The timer shall resume when the player selects Cancel.
+
+=== 3.4. Changing Difficulty
+
+GAME-015:: Changing difficulty in the Ready, Won, or Lost state shall immediately create a new board using the selected difficulty without requiring confirmation.
+
+GAME-016:: Changing difficulty in the In Progress state shall require explicit confirmation before the current game is discarded.
+
+GAME-017:: The difficulty-change confirmation dialog shall identify the newly selected difficulty and warn that the current game will be abandoned.
+
+GAME-018:: When a difficulty-change confirmation dialog is displayed, the game timer shall pause immediately.
+
+GAME-019:: If the player confirms the change, the system shall discard the current game and create a new board at the selected difficulty in the Ready state.
+
+GAME-020:: If the player cancels the change, the system shall retain the current board, selected difficulty, and game progress. The timer shall resume when the player selects Cancel.
+
+== 4. Board Generation and Cell Behaviour
+
+=== 4.1. Board Generation
+
+BOARD-001:: The system shall generate the minefield when the player reveals the first eligible cell, not when the difficulty is selected.
+
+BOARD-002:: The first revealed cell shall always be safe and have zero adjacent mines.
+
+BOARD-003:: The system shall exclude the first revealed cell and all its existing neighbouring cells from mine placement.
+
+BOARD-004:: The system shall place exactly the configured number of mines on the board.
+
+BOARD-005:: The system shall place mines randomly without replacement, with every valid combination of mine locations having equal probability.
+
+BOARD-006:: Mines may be placed in adjacent cells. The system shall not enforce minimum distances between mines.
+
+BOARD-007:: The system shall not rely on predefined minefield patterns.
+
+=== 4.2. Neighbouring Cells
+
+BOARD-008:: The system shall consider up to eight neighbouring cells when calculating the number of adjacent mines.
+
+BOARD-009:: The system shall ignore neighbouring positions outside the board boundaries.
+
+BOARD-010:: The system shall display the number of adjacent mines for every revealed cell containing one or more adjacent mines.
+
+BOARD-011:: A revealed cell with zero adjacent mines shall be displayed without a number.
+
+=== 4.3. Revealing Cells
+
+BOARD-012:: The system shall reveal an unrevealed, unflagged cell when the player left-clicks it.
+
+BOARD-013:: Left-clicking an already revealed cell shall have no effect in the initial release.
+
+BOARD-014:: Left-clicking a flagged cell shall have no effect.
+
+BOARD-015:: Revealing an empty cell shall automatically reveal eligible neighbouring cells.
+
+BOARD-016:: Automatic empty-area expansion shall continue recursively or iteratively until numbered boundary cells are reached.
+
+BOARD-017:: Automatic empty-area expansion shall not reveal flagged cells.
+
+BOARD-018:: A flagged cell shall not prevent the automatic revelation of other eligible neighbouring cells.
+
+BOARD-019:: A flagged cell shall never be revealed, either manually or automatically, unless the player explicitly removes its flag first.
+
+=== 4.4. Placing and Removing Flags
+
+BOARD-020:: The system shall allow the player to place a flag on an unrevealed, unflagged cell using the right mouse button.
+
+BOARD-021:: The system shall allow the player to remove a flag from a flagged cell using the right mouse button.
+
+BOARD-022:: Right-clicking a revealed cell shall have no effect.
+
+BOARD-023:: The total number of placed flags shall never exceed the configured number of mines.
+
+BOARD-024:: When the maximum number of flags has been reached, attempts to place additional flags shall have no effect.
+
+BOARD-025:: Removing a flag shall make one flag position available again.
+
+BOARD-026:: Flags may be placed on any unrevealed cell, regardless of whether that cell contains a mine.
+
+BOARD-027:: The system shall prevent the browser's default context menu from appearing when the player right-clicks within the game board.
+
+=== 4.5. Winning and Losing
+
+GAME-021:: The system shall declare the game won when all non-mine cells have been revealed.
+
+GAME-022:: The player shall not be required to manually flag every mine to win.
+
+GAME-023:: Upon victory, the system shall automatically flag all remaining mines.
+
+GAME-024:: Upon victory, the system shall stop the game timer and display a clear indication of success.
+
+GAME-025:: The system shall declare the game lost when the player reveals a mine.
+
+GAME-026:: Upon defeat, the system shall stop the game timer and reveal all mines.
+
+GAME-027:: Upon defeat, the system shall visually distinguish the mine that caused the loss.
+
+GAME-028:: Upon defeat, the system shall display a clear indication that the game has ended.
+
+== 5. Timer
+
+TIMER-001:: The system shall start the timer when the player first left-clicks an unrevealed, unflagged cell to reveal it.
+
+TIMER-002:: The timer shall not start when the player places or removes flags.
+
+TIMER-003:: The timer shall measure elapsed time in whole seconds, discarding fractional seconds.
+
+TIMER-004:: The timer shall display elapsed time in the following format:
++
+* Below 60 seconds: whole seconds only (e.g. `0`, `9`, `59`).
+* At 60 seconds or above: minutes and two-digit seconds (e.g. `1:00`, `1:05`, `12:34`).
+
+TIMER-005:: The system shall stop the timer immediately when the game enters the Won or Lost state.
+
+TIMER-006:: The timer shall pause while a restart or difficulty-change confirmation dialog is open.
+
+TIMER-007:: If the player cancels a restart or difficulty change, the timer shall resume when the player selects Cancel. Time spent while the confirmation dialog was open shall not count towards the game time.
+
+== 6. Best Scores and Leaderboards
+
+=== 6.1. Eligibility
+
+SCORE-001:: Only successfully completed games shall qualify for leaderboard entries.
+
+SCORE-002:: Lost games shall never qualify for leaderboard entries.
+
+SCORE-003:: Abandoned games shall never qualify for leaderboard entries.
+
+SCORE-004:: Each qualifying victory shall be treated as a separate leaderboard result, including multiple victories by the same player.
+
+=== 6.2. Leaderboard Structure and Ordering
+
+SCORE-005:: The system shall maintain separate leaderboards for Beginner, Intermediate, and Expert difficulty levels.
+
+SCORE-006:: Each leaderboard shall contain up to ten entries.
+
+SCORE-007:: Each leaderboard entry shall contain a completion time and a player name.
+
+SCORE-008:: Leaderboard entries shall be ordered by completion time, from fastest to slowest.
+
+SCORE-009:: When two or more entries have identical completion times, the newer result shall rank higher than older results.
+
+SCORE-010:: When a new qualifying result is inserted, existing entries shall be reordered accordingly.
+
+SCORE-011:: If an existing entry falls below tenth position after insertion, it shall be removed from the leaderboard.
+
+=== 6.3. Player Name Entry
+
+SCORE-012:: After a victory, the system shall determine whether the completion time qualifies for the top ten of the corresponding difficulty leaderboard.
+
+SCORE-013:: The system shall prompt the player for a name only when the result qualifies for the leaderboard.
+
+SCORE-014:: The player shall be allowed to submit a name or leave the name field empty.
+
+SCORE-015:: An empty player name shall be stored as an empty value and displayed as blank.
+
+SCORE-016:: Closing the player-name prompt without submitting a name shall be treated as submitting an empty name.
+
+SCORE-017:: Every qualifying victory shall be recorded, even if the player closes the name prompt without entering a name.
+
+=== 6.4. Leaderboard Display
+
+SCORE-018:: The application shall provide a High Scores action accessible in all game states.
+
+SCORE-019:: The High Scores action shall display the leaderboard corresponding to the currently selected difficulty.
+
+SCORE-020:: The leaderboard shall display three columns: Rank, Player, and Time.
+
+SCORE-021:: The leaderboard shall display ten positions, even when fewer than ten qualifying results exist.
+
+SCORE-022:: Empty leaderboard positions shall remain visible.
+
+SCORE-023:: Empty player names shall be displayed as blank.
+
+SCORE-024:: Leaderboard completion times shall use the same minutes-and-seconds format as the game timer.
+
+=== 6.5. Leaderboard Popup Behaviour
+
+SCORE-025:: The High Scores action shall open a popup displaying the selected difficulty's leaderboard.
+
+SCORE-026:: If a game is In Progress when the popup is opened, the timer shall pause immediately.
+
+SCORE-027:: The timer shall remain paused while the leaderboard popup is open.
+
+SCORE-028:: The leaderboard popup shall be dismissible using its Close button or the Escape key.
+
+SCORE-029:: Clicking outside the leaderboard popup shall not close it.
+
+SCORE-030:: If the game was In Progress before the popup was opened, the timer shall resume when the popup is closed. Time spent while the popup was open shall not count towards the game time.
+
+SCORE-031:: Opening or closing the leaderboard popup in the Ready, Won, or Lost state shall not affect the timer.
+
+=== 6.6. Persistence
+
+SCORE-032:: The system shall persist leaderboard entries using browser local storage.
+
+SCORE-033:: Leaderboard data shall remain available after the browser is closed and reopened, provided the browser's stored site data has not been cleared.
+
+SCORE-034:: Leaderboard data shall be local to the browser and device and shall not be synchronized with other devices.
+
+SCORE-035:: The system shall not persist unfinished games.
+
+SCORE-036:: Refreshing the page or closing the browser during an unfinished game shall abandon that game.
+
+SCORE-037:: When the application is reopened, it shall create a fresh game in the Ready state.
+
+SCORE-038:: The system shall not store general game statistics such as total games played, total games won, or win rate.
+
+== 7. User Interface and Input
+
+UI-001:: The application shall provide mouse-based interaction for all mandatory gameplay actions.
+
+UI-002:: The application shall provide a responsive layout suitable for desktop, laptop, and smaller browser screen sizes.
+
+UI-003:: The application shall provide clear visual feedback for revealed cells, numbered cells, flags, mines, and game-ending states.
+
+UI-004:: The application shall clearly display the selected difficulty.
+
+UI-005:: The application shall display the remaining-mine counter, calculated as the configured mine count minus the number of placed flags.
+
+UI-006:: The remaining-mine counter shall never display a negative value.
+
+UI-007:: The application shall provide clear confirmation dialogs for actions that would abandon an active game.
+
+UI-008:: Confirmation dialogs shall provide explicit confirmation and cancellation actions.
+
+UI-009:: The application shall clearly communicate the consequences of confirming an action that abandons an active game.
+
+== 8. Future Enhancements
+
+The following features are intentionally excluded from the initial release and may be considered in a future iteration:
+
+* Game localization and language selection.
+* Chording (revealing neighbouring cells when the number of surrounding flags matches a revealed cell's number).
+* Saving and restoring unfinished games.
+* Shared or online leaderboards.
+* Additional gameplay and presentation features.
+
+These items are not mandatory requirements for the initial release.
