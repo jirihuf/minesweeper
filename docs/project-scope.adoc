@@ -1,6 +1,6 @@
 = Minesweeper – Project Scope
-:revnumber: 1.0
-:revdate: 2026-12-06
+:revnumber: 1.1
+:revdate: 2026-12-09
 :revremark: Approved
 
 == 1. Purpose
@@ -9,13 +9,15 @@ This document defines the scope and boundaries of the Minesweeper project.
 
 It identifies the product functionality, technical boundaries, project deliverables, and explicitly excluded capabilities.
 
-The scope is based on the approved Project Charter.
+The scope is based on the approved Project Charter and incorporates decisions made during the requirements analysis phase.
 
 == 2. Product Overview
 
 The product will be a single-player, browser-based implementation of the classic Minesweeper game.
 
-Players will be able to select a predefined difficulty level, play a game, track their results, and retain personal statistics between browser sessions.
+Players will be able to select a predefined difficulty level, play a game, and compete against their own best completion times through local leaderboards.
+
+The application will retain qualifying results between browser sessions using browser local storage.
 
 The application will be publicly accessible through GitHub Pages.
 
@@ -36,9 +38,10 @@ The application will support:
 * Automatically revealing neighbouring empty cells.
 * Detecting win and loss conditions.
 * Restarting a game.
-* A safe first move.
+* A safe first move that guarantees an empty starting area.
 * A game timer.
 * A remaining-mine counter.
+* Clear visual indication of game status and results.
 
 === 3.2. Player Experience
 
@@ -47,7 +50,8 @@ The application will provide:
 * A game setup area.
 * Clear difficulty selection.
 * Visual feedback for game actions and results.
-* Clear indication of game status.
+* A clear indication of the current game state.
+* A High Scores feature displaying the leaderboard for the selected difficulty.
 * A consistent and polished visual design.
 * A responsive layout adapting to desktop, laptop, and mobile browser screen sizes.
 
@@ -55,20 +59,27 @@ Mouse interaction will be the supported input method for the initial release.
 
 Responsive layout does not imply full mobile interaction support.
 
-=== 3.3. Statistics and Persistent Storage
+=== 3.3. Best Scores and Persistent Storage
 
 The application will provide:
 
-* Best completion times for each difficulty level.
-* A total games-played counter.
-* A games-won counter.
-* A win-rate statistic.
-* Persistent storage between browser sessions.
-* An option to reset stored statistics.
+* Three separate leaderboards, one for each difficulty level.
+* Up to ten best completion times per difficulty, ordered from fastest to slowest.
+* A player name associated with each leaderboard entry.
+* A prompt for a player name only when a newly completed game qualifies for the relevant top-ten leaderboard.
+* The option to submit a player name or leave it empty.
+* Persistent storage of leaderboard entries between browser sessions.
+* A High Scores popup showing the leaderboard for the currently selected difficulty.
+
+Only successfully completed games will qualify for leaderboard entries.
+
+Each qualifying victory will be recorded as a separate entry, including when the same player achieves multiple qualifying results.
 
 The initial implementation will use browser local storage.
 
-Stored data will be local to the browser and device. Synchronization between devices is not included.
+Stored leaderboard data will be local to the browser and device. Synchronization between devices and online leaderboards are not included.
+
+General game statistics, such as total games played, total games won, and win rate, are not included.
 
 === 3.4. Technical Quality
 
@@ -76,7 +87,7 @@ The project will include:
 
 * Automated unit tests for important game logic.
 * End-to-end tests for critical user journeys.
-* Basic error handling and validation of stored data.
+* Basic error handling and validation of stored leaderboard data.
 * A production build.
 * Automated checks using GitHub Actions.
 * Public deployment using GitHub Pages.
@@ -88,7 +99,7 @@ The following capabilities are excluded from the initial release:
 
 * User registration and authentication.
 * Cloud synchronization.
-* Online leaderboards.
+* Online or shared leaderboards.
 * Multiplayer functionality.
 * Backend services and server-side databases.
 * Native mobile applications.
@@ -98,6 +109,10 @@ The following capabilities are excluded from the initial release:
 * Achievement and reward systems.
 * Multiple visual themes.
 * Sound effects and music.
+* General game statistics, including total games played, total games won, and win rate.
+* Saving and restoring unfinished games.
+* Game localization and language selection.
+* Chording (revealing neighbouring cells by clicking a revealed numbered cell when the surrounding flag count matches its number).
 
 Excluded features may be reconsidered as future enhancements, subject to project priorities and available capacity.
 
@@ -112,7 +127,7 @@ Excluded features may be reconsidered as future enhancements, subject to project
 * GitHub will host the source code.
 * GitHub Actions will automate selected development checks and deployment.
 * GitHub Pages will host the published application.
-* Browser local storage will be used for persistent player statistics.
+* Browser local storage will be used to persist leaderboard data.
 
 The initial implementation will not require a backend or external database.
 
@@ -136,7 +151,8 @@ The project is expected to produce:
 * The project should avoid unnecessary costs and infrastructure.
 * The initial target is desktop and laptop web browsers, with a responsive layout for smaller screens.
 * Mouse interaction is the supported input method for the initial release.
-* Persistent statistics are stored locally in the browser.
+* Qualifying leaderboard entries are stored locally in the browser.
+* Unfinished games are not persisted.
 * Project documentation will be written in English using AsciiDoc.
 * Project management will initially be handled in a locally hosted OpenProject Community Edition instance.
 
@@ -155,8 +171,8 @@ Approved changes will be reflected in the relevant project documentation and bac
 
 == 9. Approval
 
-This document establishes the initial product and project boundaries.
+This document proposes an update to the initial approved scope.
 
-Detailed functional and non-functional requirements will be defined during the requirements analysis phase.
+The revision becomes the current approved Project Scope only after explicit approval by the Project Owner.
 
-**Document status:** Approved by the Project Owner.
+**Document status:** Proposed revision – pending approval.
