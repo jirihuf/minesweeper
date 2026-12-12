@@ -1,0 +1,39 @@
+= Minesweeper – Non-functional Requirements
+:revnumber: 0.1
+:revdate: 2026-12-12
+:status: Approved
+
+== 1. Browser Compatibility
+
+* NFR-BROWSER-001: The application shall support current stable desktop versions of Google Chrome, Mozilla Firefox, and Apple Safari.
+* NFR-BROWSER-002: The application shall be compatible with Microsoft Edge, with compatibility assumed based on its Chromium engine. Dedicated Edge testing is not required for the initial release.
+
+== 2. Accessibility
+
+* NFR-A11Y-001: The application shall follow basic accessibility practices, including semantic HTML, readable text, sufficient colour contrast, clear labels, and visible focus indicators.
+* NFR-A11Y-002: Formal WCAG conformance and full keyboard operation of the game are outside the scope of the initial release.
+
+== 3. Performance
+
+* NFR-PERF-001: The application shall respond to player interactions without noticeable delays on contemporary desktop computers.
+* NFR-PERF-002: Board generation and rendering shall complete without noticeable delays.
+* NFR-PERF-003: Formal performance benchmarking and load testing are not required for the initial release. Performance issues discovered during development or testing shall be investigated and addressed.
+
+== 4. Reliability and Data Persistence
+
+* NFR-REL-001: Existing leaderboard entries shall be retained across normal page reloads and browser restarts.
+* NFR-REL-002: Invalid or corrupted stored leaderboard data shall not cause the application to crash.
+* NFR-REL-003: The application shall handle unavailable or failed browser storage operations gracefully and inform the player when leaderboard persistence is affected.
+
+== 5. Maintainability
+
+* NFR-MAINT-001: The application code shall maintain a clear separation of concerns, particularly between game logic, user interface, and data persistence.
+* NFR-MAINT-002: The code shall follow consistent coding conventions and use meaningful names.
+* NFR-MAINT-003: Automated tests shall cover important game logic and help prevent regressions.
+* NFR-MAINT-004: Significant architectural and technical decisions shall be documented.
+
+== 6. Scope Notes
+
+* The initial release uses browser `localStorage` for leaderboard persistence.
+* Database-backed storage, cloud synchronization, and cross-device persistence are not initial release requirements.
+* These requirements may be refined as implementation and testing provide further insight.
