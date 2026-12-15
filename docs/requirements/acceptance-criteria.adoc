@@ -1,0 +1,578 @@
+= Minesweeper – Acceptance Criteria
+:revnumber: 0.1
+:revdate: 2026-12-15
+:revremark: Approved
+
+== 1. Purpose
+
+This document defines the acceptance criteria for the functional requirements of Minesweeper.
+
+Each acceptance criterion describes an observable or verifiable condition that must be satisfied for its corresponding functional requirement to be considered fulfilled.
+
+Acceptance criteria are identified by the prefix `AC-`, followed by the identifier of the corresponding functional requirement and a sequence number.
+
+For example, `AC-GAME-001-01` is the first acceptance criterion for functional requirement `GAME-001`.
+
+== 2. Game Configuration and Lifecycle
+
+=== 2.1. Difficulty Levels
+
+==== GAME-001 – Predefined difficulty levels
+
+* AC-GAME-001-01: The application provides exactly three predefined difficulty levels: Beginner, Intermediate, and Expert.
+* AC-GAME-001-02: Beginner uses a 9 × 9 board containing 10 mines.
+* AC-GAME-001-03: Intermediate uses a 16 × 16 board containing 40 mines.
+* AC-GAME-001-04: Expert uses a 30 × 16 board containing 99 mines.
+
+==== GAME-002 – Difficulty selection
+
+* AC-GAME-002-01: The player can select any of the three difficulty levels before starting a new game.
+* AC-GAME-002-02: The player can select a different difficulty during gameplay, subject to the confirmation requirements for an active game.
+
+==== GAME-003 – Board dimensions and mine count
+
+* AC-GAME-003-01: The application displays the board dimensions corresponding to the selected difficulty.
+* AC-GAME-003-02: The application displays the total number of mines corresponding to the selected difficulty.
+* AC-GAME-003-03: Both displayed values update when the selected difficulty changes.
+
+=== 2.2. Game States
+
+==== GAME-004 – Supported game states
+
+* AC-GAME-004-01: The game supports four internal states: Ready, In Progress, Won, and Lost.
+
+==== GAME-005 – Initial game state
+
+* AC-GAME-005-01: Whenever a new game is created, its initial state is Ready.
+
+==== GAME-006 – Starting a game
+
+* AC-GAME-006-01: A newly created game remains in the Ready state until the player successfully reveals an eligible cell.
+* AC-GAME-006-02: When the player successfully reveals the first eligible cell, the game transitions from Ready to In Progress.
+
+==== GAME-007 – Flagging before the game starts
+
+* AC-GAME-007-01: Placing a flag while the game is in the Ready state does not start the game.
+* AC-GAME-007-02: Removing a flag while the game is in the Ready state does not start the game.
+
+==== GAME-008 – Attempting to reveal a flagged cell
+
+* AC-GAME-008-01: Attempting to reveal a flagged cell does not start the game.
+* AC-GAME-008-02: The flagged cell remains unrevealed.
+
+=== 2.3. Restarting a Game
+
+==== GAME-009 – Restart action
+
+* AC-GAME-009-01: The application provides an action to restart the game.
+* AC-GAME-009-02: Restarting creates a new board using the currently selected difficulty.
+
+==== GAME-010 – Restart outside active gameplay
+
+* AC-GAME-010-01: Restarting a game in Ready, Won, or Lost state does not require confirmation.
+
+==== GAME-011 – Restart during active gameplay
+
+* AC-GAME-011-01: Restarting a game in the In Progress state requires explicit confirmation before the current game is discarded.
+* AC-GAME-011-02: While the restart confirmation dialog is open, the timer does not advance.
+
+==== GAME-012 – Confirming a restart
+
+* AC-GAME-012-01: Confirming the restart discards the current game.
+* AC-GAME-012-02: The new game uses the same difficulty as the discarded game.
+* AC-GAME-012-03: The new game starts in the Ready state.
+
+==== GAME-013 – Cancelling a restart
+
+* AC-GAME-013-01: Cancelling the restart leaves the current game unchanged.
+* AC-GAME-013-02: The current game retains its previous state, board, revealed cells, flags, and progress.
+
+==== GAME-014 – Resuming after cancelling a restart
+
+* AC-GAME-014-01: Cancelling the restart resumes the timer from the elapsed time recorded before the confirmation dialog appeared.
+* AC-GAME-014-02: Time spent while the confirmation dialog was open is excluded from the game time.
+* AC-GAME-014-03: Cancelling the restart does not reset the timer.
+
+=== 2.4. Changing Difficulty
+
+==== GAME-015 – Changing difficulty outside active gameplay
+
+* AC-GAME-015-01: Changing difficulty in Ready, Won, or Lost state immediately creates a new board using the newly selected difficulty.
+* AC-GAME-015-02: No confirmation is required in these states.
+
+==== GAME-016 – Changing difficulty during active gameplay
+
+* AC-GAME-016-01: Changing difficulty in the In Progress state requires explicit confirmation before the current game is discarded.
+
+==== GAME-017 – Difficulty-change confirmation
+
+* AC-GAME-017-01: The confirmation dialog identifies the newly selected difficulty.
+* AC-GAME-017-02: The confirmation dialog warns that the current game will be abandoned.
+
+==== GAME-018 – Timer during difficulty-change confirmation
+
+* AC-GAME-018-01: The timer pauses immediately when the difficulty-change confirmation dialog appears.
+* AC-GAME-018-02: The timer does not advance while the dialog remains open.
+
+==== GAME-019 – Confirming a difficulty change
+
+* AC-GAME-019-01: Confirming the change discards the current game.
+* AC-GAME-019-02: The application creates a new board using the selected difficulty.
+* AC-GAME-019-03: The new game starts in the Ready state.
+
+==== GAME-020 – Cancelling a difficulty change
+
+* AC-GAME-020-01: Cancelling the change retains the current board, selected difficulty, and game progress.
+* AC-GAME-020-02: The timer resumes when the player selects Cancel.
+* AC-GAME-020-03: Time spent while the confirmation dialog was open is excluded from the game time.
+
+=== 2.5. Winning and Losing
+
+==== GAME-021 – Winning condition
+
+* AC-GAME-021-01: The game transitions to Won when all non-mine cells have been revealed.
+
+==== GAME-022 – Manual flagging not required to win
+
+* AC-GAME-022-01: The player can win without manually flagging every mine.
+
+==== GAME-023 – Automatic flagging after victory
+
+* AC-GAME-023-01: When the game is won, all remaining mines are automatically flagged.
+
+==== GAME-024 – Victory feedback and timer
+
+* AC-GAME-024-01: When the game transitions to Won, the timer stops.
+* AC-GAME-024-02: The application displays clear visual feedback indicating success.
+
+==== GAME-025 – Losing condition
+
+* AC-GAME-025-01: Revealing a mine causes the game to transition to Lost.
+
+==== GAME-026 – Defeat feedback and timer
+
+* AC-GAME-026-01: When the game transitions to Lost, the timer stops.
+* AC-GAME-026-02: When the game transitions to Lost, all mines are revealed.
+
+==== GAME-027 – Identifying the mine that caused defeat
+
+* AC-GAME-027-01: When the game transitions to Lost, the mine that triggered the loss is visually distinguishable from all other revealed mines.
+
+==== GAME-028 – Defeat indication
+
+* AC-GAME-028-01: When the game transitions to Lost, the application displays clear visual feedback indicating that the game has ended.
+
+== 3. Board Generation and Cell Behaviour
+
+=== 3.1. Board Generation
+
+==== BOARD-001 – Generating the minefield
+
+* AC-BOARD-001-01: The minefield is generated when the player reveals the first eligible cell.
+* AC-BOARD-001-02: Selecting a difficulty or creating a new game does not generate the minefield before the first eligible reveal.
+
+==== BOARD-002 – Safe first cell
+
+* AC-BOARD-002-01: The first successfully revealed cell contains no mine and has zero adjacent mines.
+
+==== BOARD-003 – Excluding neighbouring cells
+
+* AC-BOARD-003-01: No mine is placed in the first revealed cell or any of its existing neighbouring cells.
+* AC-BOARD-003-02: Positions outside the board boundaries are ignored when determining the neighbouring cells to exclude.
+
+==== BOARD-004 – Configured mine count
+
+* AC-BOARD-004-01: Every generated board contains exactly the number of mines configured for the selected difficulty.
+
+==== BOARD-005 – Random mine placement
+
+* AC-BOARD-005-01: Mine locations are selected randomly without replacement.
+* AC-BOARD-005-02: Every valid combination of mine locations has equal probability of being generated.
+
+==== BOARD-006 – Adjacent mines permitted
+
+* AC-BOARD-006-01: The generated board may contain mines in adjacent cells.
+* AC-BOARD-006-02: The mine-placement algorithm does not enforce a minimum distance between mines.
+
+==== BOARD-007 – No predefined patterns
+
+* AC-BOARD-007-01: Mine placement does not rely on predefined minefield patterns.
+
+=== 3.2. Neighbouring Cells
+
+==== BOARD-008 – Number of neighbouring cells
+
+* AC-BOARD-008-01: The adjacent-mine count considers all existing neighbouring cells, up to a maximum of eight.
+
+==== BOARD-009 – Board boundaries
+
+* AC-BOARD-009-01: Positions outside the board boundaries are ignored when calculating adjacent-mine counts.
+* AC-BOARD-009-02: Cells at board edges and corners are calculated using only their existing neighbours.
+
+==== BOARD-010 – Numbered cells
+
+* AC-BOARD-010-01: Every revealed cell with one or more adjacent mines displays the correct adjacent-mine count.
+
+==== BOARD-011 – Empty cells
+
+* AC-BOARD-011-01: A revealed cell with zero adjacent mines is displayed without a number.
+
+=== 3.3. Revealing Cells
+
+==== BOARD-012 – Revealing an eligible cell
+
+* AC-BOARD-012-01: Left-clicking an unrevealed, unflagged cell reveals that cell.
+
+==== BOARD-013 – Clicking an already revealed cell
+
+* AC-BOARD-013-01: Left-clicking an already revealed cell has no effect in the initial release.
+
+==== BOARD-014 – Clicking a flagged cell
+
+* AC-BOARD-014-01: Left-clicking a flagged cell has no effect.
+* AC-BOARD-014-02: The flagged cell remains unrevealed.
+
+==== BOARD-015 – Automatic neighbouring-cell revelation
+
+* AC-BOARD-015-01: Revealing an empty cell automatically reveals eligible neighbouring cells.
+
+==== BOARD-016 – Empty-area expansion
+
+* AC-BOARD-016-01: Automatic empty-area expansion continues recursively or iteratively until numbered boundary cells are reached.
+
+==== BOARD-017 – Flagged cells during expansion
+
+* AC-BOARD-017-01: Automatic empty-area expansion does not reveal flagged cells.
+
+==== BOARD-018 – Other neighbours during expansion
+
+* AC-BOARD-018-01: A flagged cell does not prevent other eligible neighbouring cells from being revealed automatically.
+
+==== BOARD-019 – Flag protection
+
+* AC-BOARD-019-01: A flagged cell is never revealed manually or automatically while its flag remains in place.
+* AC-BOARD-019-02: A flagged cell can be revealed only after the player explicitly removes its flag.
+
+=== 3.4. Placing and Removing Flags
+
+==== BOARD-020 – Placing a flag
+
+* AC-BOARD-020-01: The player can place a flag on an unrevealed, unflagged cell using the right mouse button, provided the flag limit has not been reached.
+
+==== BOARD-021 – Removing a flag
+
+* AC-BOARD-021-01: The player can remove a flag from a flagged cell using the right mouse button.
+
+==== BOARD-022 – Right-clicking a revealed cell
+
+* AC-BOARD-022-01: Right-clicking a revealed cell has no effect.
+
+==== BOARD-023 – Flag limit
+
+* AC-BOARD-023-01: The total number of placed flags never exceeds the configured number of mines.
+
+==== BOARD-024 – Reaching the flag limit
+
+* AC-BOARD-024-01: When the maximum number of flags has been reached, attempts to place additional flags have no effect.
+
+==== BOARD-025 – Making a flag position available
+
+* AC-BOARD-025-01: Removing a flag makes one flag position available for another flag.
+
+==== BOARD-026 – Flag placement independent of mine location
+
+* AC-BOARD-026-01: The player can place a flag on any unrevealed cell, whether it contains a mine or not, provided the flag limit has not been reached.
+
+==== BOARD-027 – Browser context menu
+
+* AC-BOARD-027-01: Right-clicking anywhere within the game board does not display the browser's default context menu.
+
+== 4. Timer
+
+==== TIMER-001 – Starting the timer
+
+* AC-TIMER-001-01: The timer starts when the player successfully reveals the first unrevealed, unflagged cell.
+* AC-TIMER-001-02: The timer does not start before that first successful reveal.
+
+==== TIMER-002 – Flagging does not start the timer
+
+* AC-TIMER-002-01: Placing a flag before the timer has started does not start it.
+* AC-TIMER-002-02: Removing a flag before the timer has started does not start it.
+
+==== TIMER-003 – Whole-second measurement
+
+* AC-TIMER-003-01: The timer measures elapsed time in whole seconds.
+* AC-TIMER-003-02: Fractional seconds are discarded rather than displayed.
+
+==== TIMER-004 – Timer display format
+
+* AC-TIMER-004-01: Below 60 seconds, the timer displays whole seconds only (for example, `0`, `9`, or `59`).
+* AC-TIMER-004-02: At 60 seconds or above, the timer displays minutes and two-digit seconds (for example, `1:00`, `1:05`, or `12:34`).
+
+==== TIMER-005 – Stopping the timer
+
+* AC-TIMER-005-01: The timer stops immediately when the game enters the Won state.
+* AC-TIMER-005-02: The timer stops immediately when the game enters the Lost state.
+
+==== TIMER-006 – Pausing during confirmation
+
+* AC-TIMER-006-01: The timer does not advance while a restart confirmation dialog is open.
+* AC-TIMER-006-02: The timer does not advance while a difficulty-change confirmation dialog is open.
+
+==== TIMER-007 – Resuming after cancellation
+
+* AC-TIMER-007-01: If the player cancels a restart or difficulty change, the timer resumes from the elapsed time recorded before the confirmation dialog appeared.
+* AC-TIMER-007-02: Time spent while the confirmation dialog was open is excluded from the game time.
+
+== 5. Best Scores and Leaderboards
+
+=== 5.1. Eligibility
+
+==== SCORE-001 – Successful completion
+
+* AC-SCORE-001-01: A game that ends in the Won state is eligible for consideration as a leaderboard result.
+
+==== SCORE-002 – Lost games
+
+* AC-SCORE-002-01: A game that ends in the Lost state does not qualify for a leaderboard entry.
+
+==== SCORE-003 – Abandoned games
+
+* AC-SCORE-003-01: An abandoned game does not qualify for a leaderboard entry.
+
+==== SCORE-004 – Separate results for victories
+
+* AC-SCORE-004-01: Every qualifying victory is evaluated as a separate potential leaderboard entry, including multiple victories by the same player.
+* AC-SCORE-004-02: If a result qualifies for the top ten, it is added to the leaderboard and the lowest-ranking entry is removed if necessary.
+* AC-SCORE-004-03: If a result does not qualify for the top ten, the leaderboard remains unchanged.
+
+=== 5.2. Leaderboard Structure and Ordering
+
+==== SCORE-005 – Separate difficulty leaderboards
+
+* AC-SCORE-005-01: The application maintains separate leaderboards for Beginner, Intermediate, and Expert.
+* AC-SCORE-005-02: A qualifying result is added only to the leaderboard corresponding to the difficulty of the completed game.
+
+==== SCORE-006 – Maximum entries
+
+* AC-SCORE-006-01: Each difficulty leaderboard contains no more than ten entries.
+* AC-SCORE-006-02: A leaderboard may contain fewer than ten entries when fewer than ten qualifying results have been recorded.
+
+==== SCORE-007 – Entry contents
+
+* AC-SCORE-007-01: Each leaderboard entry stores the completion time of the corresponding victory.
+* AC-SCORE-007-02: Each leaderboard entry stores the player name associated with that victory.
+
+==== SCORE-008 – Ordering by completion time
+
+* AC-SCORE-008-01: Each difficulty leaderboard is ordered by completion time in ascending order, with the fastest result first.
+
+==== SCORE-009 – Equal completion times
+
+* AC-SCORE-009-01: When two entries have identical completion times, the newer entry ranks ahead of the older entry.
+
+==== SCORE-010 – Reordering after insertion
+
+* AC-SCORE-010-01: After a qualifying entry is added, the leaderboard is reordered according to the sorting rules: fastest time first, with newer results ranked higher when times are equal.
+
+==== SCORE-011 – Removing entries below tenth position
+
+* AC-SCORE-011-01: After a new qualifying result is inserted and the leaderboard is reordered, any entry ranked below tenth position is removed.
+* AC-SCORE-011-02: The leaderboard contains no more than ten entries after insertion.
+
+=== 5.3. Player Name Entry
+
+==== SCORE-012 – Determining qualification
+
+* AC-SCORE-012-01: After a victory, the application compares the completion time with the leaderboard for the current difficulty.
+* AC-SCORE-012-02: A result qualifies if the leaderboard contains fewer than ten entries or if the result ranks within the top ten according to the sorting rules.
+
+==== SCORE-013 – Prompting for a name
+
+* AC-SCORE-013-01: When a victory qualifies for the top ten, the application displays a prompt for the player to enter a name.
+* AC-SCORE-013-02: When a victory does not qualify for the top ten, no name prompt is displayed.
+
+==== SCORE-014 – Optional player name
+
+* AC-SCORE-014-01: The player can submit a non-empty name.
+* AC-SCORE-014-02: The player can submit the result with the name field empty.
+
+==== SCORE-015 – Empty player name
+
+* AC-SCORE-015-01: When the player submits an empty name, the leaderboard entry stores an empty player-name value.
+* AC-SCORE-015-02: The corresponding leaderboard entry displays the player name as blank, without a placeholder or generated name.
+
+==== SCORE-016 – Closing the name prompt
+
+* AC-SCORE-016-01: Closing the player-name prompt without submitting a name is treated as submitting an empty name.
+* AC-SCORE-016-02: The qualifying result is still recorded.
+
+==== SCORE-017 – Recording a qualifying victory
+
+* AC-SCORE-017-01: Every victory that qualifies for the top ten is recorded, regardless of whether the player submits a name or closes the prompt without entering one.
+
+=== 5.4. Leaderboard Display
+
+==== SCORE-018 – High Scores availability
+
+* AC-SCORE-018-01: The High Scores action is available in all game states: Ready, In Progress, Won, and Lost.
+
+==== SCORE-019 – Selected difficulty leaderboard
+
+* AC-SCORE-019-01: Opening High Scores displays only the leaderboard corresponding to the currently selected difficulty.
+
+==== SCORE-020 – Leaderboard columns
+
+* AC-SCORE-020-01: The leaderboard displays exactly three columns, in this order: Rank, Player, and Time.
+
+==== SCORE-021 – Ten displayed positions
+
+* AC-SCORE-021-01: The leaderboard always displays ten positions, regardless of the number of qualifying entries.
+
+==== SCORE-022 – Empty positions
+
+* AC-SCORE-022-01: When fewer than ten entries exist, the remaining positions are displayed as empty rows rather than being hidden.
+
+==== SCORE-023 – Empty player names in the leaderboard
+
+* AC-SCORE-023-01: An entry with an empty player name displays a blank value in the Player column.
+
+==== SCORE-024 – Leaderboard time format
+
+* AC-SCORE-024-01: Leaderboard completion times use the same format as the game timer: whole seconds below 60 seconds and minutes with two-digit seconds at 60 seconds or above.
+
+=== 5.5. Leaderboard Popup Behaviour
+
+==== SCORE-025 – Opening the leaderboard popup
+
+* AC-SCORE-025-01: Selecting High Scores opens a popup displaying the leaderboard for the currently selected difficulty.
+
+==== SCORE-026 – Pausing the timer when opening the popup
+
+* AC-SCORE-026-01: If the game is In Progress when the leaderboard popup opens, the timer pauses immediately.
+* AC-SCORE-026-02: This pause behaviour does not apply when the game is in Ready, Won, or Lost state.
+
+==== SCORE-027 – Timer while the popup is open
+
+* AC-SCORE-027-01: While the leaderboard popup is open during an In Progress game, the timer remains paused and does not accumulate elapsed time.
+
+==== SCORE-028 – Closing the leaderboard popup
+
+* AC-SCORE-028-01: The Close button dismisses the leaderboard popup.
+* AC-SCORE-028-02: Pressing the Escape key dismisses the leaderboard popup.
+
+==== SCORE-029 – Clicking outside the popup
+
+* AC-SCORE-029-01: Clicking outside the leaderboard popup does not dismiss it.
+* AC-SCORE-029-02: The popup remains open until the player uses the Close button or the Escape key.
+
+==== SCORE-030 – Resuming after closing the popup
+
+* AC-SCORE-030-01: If the game was In Progress when the popup was opened, closing the popup resumes the timer.
+* AC-SCORE-030-02: Time spent while the popup was open is excluded from the game time.
+
+==== SCORE-031 – Popup in other game states
+
+* AC-SCORE-031-01: Opening or closing the leaderboard popup in Ready, Won, or Lost state does not start, pause, or otherwise change the timer.
+
+=== 5.6. Persistence
+
+==== SCORE-032 – Local storage
+
+* AC-SCORE-032-01: When a qualifying result is added, the application saves the updated leaderboard data using browser localStorage.
+* AC-SCORE-032-02: The application can retrieve saved leaderboard data from localStorage when needed.
+
+==== SCORE-033 – Persistence across browser sessions
+
+* AC-SCORE-033-01: Previously saved leaderboard entries remain available after the browser is closed and reopened, provided the browser's stored site data has not been cleared.
+
+==== SCORE-034 – Local data only
+
+* AC-SCORE-034-01: Leaderboard entries are stored and available only in the browser and device where they were recorded. They are not synchronized with another browser or device.
+
+==== SCORE-035 – No persistence of unfinished games
+
+* AC-SCORE-035-01: The application does not save the state or progress of an unfinished game for later restoration.
+
+==== SCORE-036 – Abandoning unfinished games
+
+* AC-SCORE-036-01: Refreshing the application during an unfinished game abandons the current game.
+* AC-SCORE-036-02: Closing the browser during an unfinished game abandons the current game.
+* AC-SCORE-036-03: An abandoned game does not create a leaderboard entry.
+
+==== SCORE-037 – Fresh game after reopening
+
+* AC-SCORE-037-01: When the application is opened or reopened, it creates a new game in the Ready state.
+* AC-SCORE-037-02: The newly created game uses Beginner difficulty and contains no restored board or progress from a previously unfinished game.
+
+==== SCORE-038 – No general game statistics
+
+* AC-SCORE-038-01: The application does not collect or store general game statistics, including total games played, total games won, or win rate.
+* AC-SCORE-038-02: The application does not display general game statistics to the player.
+
+== 6. User Interface and Input
+
+==== UI-001 – Mouse-based interaction
+
+* AC-UI-001-01: The player can perform all mandatory gameplay actions using a mouse.
+* AC-UI-001-02: The player can reveal a cell using the left mouse button.
+* AC-UI-001-03: The player can place and remove a flag using the right mouse button.
+
+==== UI-002 – Responsive layout
+
+* AC-UI-002-01: The application layout adapts to different browser viewport sizes, including desktop, laptop, and smaller screens.
+* AC-UI-002-02: The application content has a defined maximum width. When the viewport is wider, the content remains at that maximum width and is centred horizontally. The exact maximum width is determined during UI design.
+* AC-UI-002-03: All game controls and information remain accessible at supported viewport sizes.
+* AC-UI-002-04: The game board remains usable without requiring horizontal scrolling of the entire application.
+
+==== UI-003 – Visual feedback
+
+* AC-UI-003-01: Revealed cells are visually distinguishable from unrevealed cells.
+* AC-UI-003-02: Numbered cells display their adjacent-mine count in a visually distinguishable way.
+* AC-UI-003-03: Flagged cells are visually distinguishable from unflagged cells.
+* AC-UI-003-04: Mines are visually distinguishable from ordinary cells.
+* AC-UI-003-05: The application provides distinct visual feedback when the game is Won or Lost.
+
+==== UI-004 – Selected difficulty
+
+* AC-UI-004-01: The currently selected difficulty (Beginner, Intermediate, or Expert) is clearly visible during gameplay.
+* AC-UI-004-02: When the player changes difficulty, the displayed difficulty is updated accordingly.
+
+==== UI-005 – Remaining-mine counter
+
+* AC-UI-005-01: The application displays a remaining-mine counter during gameplay.
+* AC-UI-005-02: The counter value equals the configured mine count for the selected difficulty minus the current number of placed flags.
+* AC-UI-005-03: The counter updates immediately whenever a flag is placed or removed.
+
+==== UI-006 – Non-negative remaining-mine counter
+
+* AC-UI-006-01: The remaining-mine counter displays zero when the number of placed flags reaches the configured mine count and never displays a negative value.
+
+==== UI-007 – Confirmation dialogs
+
+* AC-UI-007-01: When the player initiates an action that would abandon an active game, the application displays a confirmation dialog before proceeding.
+* AC-UI-007-02: The game timer remains paused while the confirmation dialog is open.
+
+==== UI-008 – Confirmation and cancellation
+
+* AC-UI-008-01: Every confirmation dialog provides a clearly identifiable action to confirm the operation.
+* AC-UI-008-02: Every confirmation dialog provides a clearly identifiable action to cancel the operation.
+* AC-UI-008-03: Confirming the operation performs the requested action.
+* AC-UI-008-04: Cancelling the operation closes the dialog without abandoning the current game.
+* AC-UI-008-05: When the operation is cancelled, the game timer resumes if it was running before the dialog appeared.
+
+==== UI-009 – Communicating consequences
+
+* AC-UI-009-01: The confirmation dialog clearly explains that confirming the operation will abandon the current game and discard its progress.
+* AC-UI-009-02: The dialog identifies the action the player is about to perform, such as restarting the game or changing difficulty.
+
+== 7. Review Notes
+
+The following points should be checked during review of this consolidated document:
+
+* Confirm that the acceptance criteria accurately reflect the approved functional requirements.
+* Confirm that the default difficulty is Beginner.
+* Confirm that the maximum application content width will be determined during UI design rather than specified as a fixed pixel value here.
+* Confirm that all acceptance criterion identifiers correspond to the correct functional requirement identifiers.
+
+Acceptance criteria define the conditions for satisfying requirements. Detailed test cases and test procedures will be developed separately.
