@@ -1,0 +1,189 @@
+= Minesweeper – Test Strategy
+:revnumber: 0.1
+:revdate: 2026-12-15
+:revremark: Approved
+
+== 1. Purpose
+
+This document defines the testing strategy for the Minesweeper application.
+
+The purpose of testing is to verify that the application behaves according to its functional requirements and acceptance criteria, identify defects, prevent regressions, and support the overall quality of the application.
+
+Testing is also an important part of the project's learning objectives. Tests will be developed alongside application functionality, providing practical experience in writing, understanding, and maintaining automated tests.
+
+== 2. Testing Principles
+
+The project will follow these principles:
+
+* **Risk-based testing:** Testing effort will prioritize functionality where defects could significantly affect gameplay, data integrity, or user experience.
+* **Behaviour-oriented testing:** Tests will verify meaningful expected behaviour derived from functional requirements and acceptance criteria.
+* **Incremental testing:** Tests will be written alongside implementation rather than postponed until the application is complete.
+* **Learning-oriented implementation:** Tests will be developed progressively, with attention to understanding what they verify, why they are necessary, and how they work.
+* **Regression prevention:** Existing tests will be rerun after changes to ensure that previously verified functionality continues to work.
+* **Maintainability:** Tests should be readable, meaningful, and easy to maintain.
+
+High code coverage and passing tests do not, by themselves, demonstrate application correctness. Test quality and behavioural coverage are more important than achieving a particular coverage percentage.
+
+== 3. Testing Levels
+
+=== 3.1. Unit Testing
+
+Unit tests verify individual functions and modules in isolation.
+
+They will primarily cover game logic and other independent functionality, including:
+
+* Mine placement and board generation.
+* Adjacent-mine counting.
+* Cell state and game state transitions.
+* Timer calculations.
+* Leaderboard calculations and score ordering.
+
+Vitest will be used as the unit testing framework.
+
+=== 3.2. Integration Testing
+
+Integration tests verify that different application components work correctly together.
+
+Examples include:
+
+* Interaction between game logic and board state.
+* Interaction between user actions and game state transitions.
+* Leaderboard operations using browser storage.
+* Interaction between the timer and game lifecycle.
+
+Vitest will also be used for integration testing.
+
+=== 3.3. End-to-End Testing
+
+End-to-end tests verify complete application workflows from the player's perspective.
+
+They will simulate user interactions with the application in a real browser environment.
+
+Examples include:
+
+* Starting a new game.
+* Revealing cells and placing flags.
+* Winning or losing a game.
+* Restarting a game and changing difficulty.
+* Viewing and updating the leaderboard.
+
+Playwright will be used for end-to-end testing.
+
+Automated end-to-end tests will initially focus on Chromium.
+
+== 4. Manual Testing
+
+Manual testing will complement automated testing.
+
+It will be used to verify aspects that benefit from direct human interaction and observation, including:
+
+* User interface and usability.
+* Visual presentation and layout.
+* Mouse interactions.
+* Dialogs and other interactive elements.
+* Overall gameplay experience.
+
+Dedicated manual browser testing will cover:
+
+* Google Chrome.
+* Mozilla Firefox.
+* Apple Safari.
+
+Microsoft Edge compatibility will be supported through Chromium compatibility, without requiring dedicated Edge testing.
+
+Manual testing will be performed at appropriate development milestones and when changes warrant additional verification.
+
+== 5. Test Coverage and Effectiveness
+
+Testing will prioritize meaningful scenarios rather than attempting to test every possible input or interaction.
+
+Particular attention will be given to:
+
+* Important game rules and state transitions.
+* Board generation and first-click safety.
+* Timer behaviour.
+* Leaderboard calculations and persistence.
+* Critical user interactions.
+* Boundary conditions and exceptional situations.
+* Operations that may discard progress or affect stored data.
+
+=== 5.1. Code Coverage
+
+Code coverage reports will be used as diagnostic tools to identify code that is not exercised by automated tests.
+
+Coverage may include:
+
+* Statement and line coverage.
+* Branch coverage.
+* Function coverage.
+
+No fixed minimum code coverage percentage will be required initially. Uncovered code will be evaluated according to its importance and whether it represents a meaningful testing gap.
+
+=== 5.2. Behavioural Coverage and Test Quality
+
+Tests must verify meaningful expected behaviour derived from functional requirements and acceptance criteria.
+
+High code coverage alone does not demonstrate that requirements are adequately tested.
+
+Test effectiveness will be evaluated by considering whether tests can detect defects and whether they verify the intended behaviour rather than merely execute code.
+
+=== 5.3. Mutation Testing
+
+Mutation testing may be introduced as a learning exercise after a meaningful collection of automated tests has been established.
+
+It will be used to assess whether existing tests detect deliberately introduced defects.
+
+== 6. Regression Testing
+
+Regression testing will be part of the normal development workflow.
+
+Whenever existing functionality is modified, relevant automated tests will be rerun to verify that previously working behaviour has not been unintentionally broken.
+
+Regression testing will also be performed through the automated CI/CD pipeline.
+
+== 7. Test Execution
+
+Automated tests will be executed at the following points:
+
+. **During development:** Relevant tests will be run locally as functionality is implemented or modified.
+. **Before committing changes:** Relevant automated tests will be executed to identify problems before changes are committed.
+. **Through CI/CD:** GitHub Actions will automatically execute automated tests when changes are pushed to GitHub.
+
+Manual testing will be performed at appropriate development milestones and whenever additional verification is necessary.
+
+== 8. Handling Test Failures
+
+When a test fails, the cause must be investigated rather than changing the test simply to make it pass.
+
+The following principles apply:
+
+* If the application implementation is incorrect, the implementation must be corrected.
+* If a test is incorrect, it must be corrected.
+* If requirements have deliberately changed, affected tests must be updated to reflect the approved behaviour.
+* Relevant tests must be rerun after a correction to verify the result.
+
+== 9. Test Documentation
+
+Testing documentation will be maintained separately in the following forms:
+
+* **Test Strategy:** Defines the overall testing approach, levels, tools, and principles.
+* **Test Cases:** Describe individual test scenarios, procedures, and expected results.
+* **Test Results:** Record executed tests, failures, and relevant findings.
+
+Test Cases will be derived from functional requirements and acceptance criteria.
+
+Detailed test procedures and execution records are outside the scope of this document.
+
+== 10. Scope and Limitations
+
+The initial testing strategy focuses on the functionality included in the first release of Minesweeper.
+
+The strategy does not require:
+
+* Exhaustive testing of every possible input or interaction.
+* A fixed minimum code coverage percentage.
+* Formal performance benchmarking.
+* Dedicated automated end-to-end testing in every supported browser.
+* Full WCAG conformance testing.
+
+The testing approach may be extended as the application evolves and additional requirements are introduced.
