@@ -1,0 +1,83 @@
+= Minesweeper – Risk Register
+:revnumber: 0.1
+:revdate: 2026-12-17
+:revremark: Initial version
+
+== 1. Purpose
+
+This document identifies and records risks that may affect the successful completion of the Minesweeper project and the achievement of its learning and portfolio objectives.
+
+Risk identification is an ongoing activity. The register will be reviewed periodically and updated when new risks are identified or existing risks change.
+
+== 2. Risk Assessment
+
+Each risk is assessed according to two factors:
+
+* *Likelihood* – how likely the risk is to occur.
+* *Impact* – the potential effect on the project if the risk occurs.
+
+The assessments represent the current understanding of the project and may change as the project progresses.
+
+== 3. Identified Risks
+
+=== RISK-001 – Limited Practical Experience with Development Tooling and Practices
+
+[cols="1,3", options="header"]
+|===
+|Attribute |Assessment
+
+|Likelihood
+|High
+
+|Impact
+|High
+
+|Owner
+|Project Owner / Developer
+
+|Status
+|Open
+|===
+
+*Description:*
+
+The Project Owner/Developer has limited recent programming experience and no practical experience with automated testing or CI/CD pipeline implementation. This may lead to a longer learning curve, implementation delays, and difficulties troubleshooting technical issues.
+
+*Response strategy:*
+
+Mitigate through collaborative, incremental development with ChatGPT as the AI Development Partner. All adopted code must be understood by the Project Owner/Developer. Introduce testing, CI/CD, and deployment practices gradually, explaining their purpose and implementation. Allow sufficient time for learning and troubleshooting.
+
+=== RISK-002 – Irregular Availability for Project Work
+
+[cols="1,3", options="header"]
+|===
+|Attribute |Assessment
+
+|Likelihood
+|Medium
+
+|Impact
+|Moderate
+
+|Owner
+|Project Owner / Developer
+
+|Status
+|Open
+|===
+
+*Description:*
+
+The Project Owner/Developer cannot guarantee a consistent amount of time for project activities. Periods of reduced availability may interrupt development, slow progress, or make it harder to maintain continuity.
+
+*Response strategy:*
+
+Keep the project schedule flexible, maintain clear documentation of decisions and progress, and organize work into manageable tasks that can be resumed after interruptions.
+
+== 4. Risk Review
+
+Risk identification and assessment will continue throughout the project.
+
+The risk register should be reviewed at appropriate project milestones and whenever unexpected circumstances or changes may affect existing risks.
+
+Existing risks should be reassessed when their likelihood or impact changes. New risks should be added when identified, together with an appropriate response strategy.
