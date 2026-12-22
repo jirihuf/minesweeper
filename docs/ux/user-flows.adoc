@@ -1,0 +1,343 @@
+= Minesweeper – User Flows and Interaction Scenarios
+:revnumber: 0.1
+:revdate: 2026-12-22
+:revremark: Approved
+
+== 1. Purpose
+
+This document describes the primary user flows and interaction scenarios for the Minesweeper application.
+
+It translates the approved functional requirements and acceptance criteria into user-oriented descriptions of how players interact with the application.
+
+The document establishes a foundation for the information architecture, interface wireframes, and subsequent visual and interaction design.
+
+It does not define the final visual appearance, exact positioning, colours, icons, or animations.
+
+== 2. Main Player Objective
+
+The primary objective is to complete a game by revealing all non-mine fields.
+
+The player does not need to manually identify or flag every mine to win. Once all non-mine fields have been revealed, the application declares victory and automatically flags all remaining mines.
+
+Achieving a qualifying completion time and appearing on the leaderboard is a secondary objective.
+
+== 3. Main Player Goals
+
+The application shall allow players to:
+
+* Start a new game and play Minesweeper.
+* Reveal fields and place or remove flags.
+* Select between Beginner, Intermediate, and Expert difficulty.
+* Restart the current game.
+* View the leaderboard for the selected difficulty.
+
+The application shall also provide persistent access to essential game information:
+
+* Elapsed time.
+* Number of flags remaining.
+
+== 4. Initial Interface Concept
+
+The initial layout concept consists of three main areas.
+
+=== 4.1. Difficulty Selection and Reset
+
+Three difficulty buttons are positioned above a centrally located New Game / Reset button.
+
+The reset button uses a smiley-style icon inspired by the original Minesweeper interface.
+
+The same button is used to start a fresh game and restart an existing one.
+
+=== 4.2. Game Information and Additional Controls
+
+The following elements are positioned around the central reset control:
+
+* Remaining-flags counter.
+* High Scores control, represented by a leaderboard-related icon.
+* Game timer.
+
+The remaining-flags counter and timer remain visible in all game states.
+
+=== 4.3. Game Board
+
+The game board is the primary interaction area.
+
+Players use the mouse to reveal fields and place or remove flags.
+
+The board size depends on the selected difficulty.
+
+Exact dimensions, spacing, proportions, and visual appearance will be established during interface design.
+
+== 5. Application Initialization and Starting a Game
+
+=== 5.1. Application Initialization
+
+When the player opens or reloads the application:
+
+. The application creates a fresh Beginner game.
+. The game enters the Ready state.
+. The timer displays zero.
+. The remaining-flags counter displays the configured mine count.
+. The Beginner difficulty is selected.
+. The game board and all global controls are displayed.
+
+The minefield is generated when the player reveals the first eligible field, not when the application is initialized.
+
+=== 5.2. Preparing the Board
+
+While the game is in the Ready state, the player may place or remove flags.
+
+These actions do not start the game or timer.
+
+The decisive action that starts gameplay is successfully revealing the first eligible field.
+
+=== 5.3. First Field Reveal
+
+When the player left-clicks an unrevealed, unflagged field:
+
+. The application generates the minefield.
+. The first clicked field is guaranteed to be safe and have no adjacent mines.
+. The application reveals the field and performs any required automatic empty-area expansion.
+. The game enters the In Progress state.
+. The timer starts.
+
+Attempting to reveal a flagged field does not start the game.
+
+== 6. Changing Difficulty
+
+The player can select any of the three difficulty levels using the persistent difficulty controls.
+
+The application behaviour depends on the current game state.
+
+=== 6.1. Ready, Won, or Lost State
+
+When the player selects another difficulty:
+
+. The application immediately creates a fresh board using the selected difficulty.
+. The selected difficulty is updated.
+. The game enters the Ready state.
+. The timer is reset to zero.
+. The remaining-flags counter is updated.
+
+No confirmation is required.
+
+=== 6.2. In Progress State
+
+Changing difficulty would discard the current game.
+
+Therefore:
+
+. The player selects another difficulty.
+. The application displays a confirmation dialog identifying the selected difficulty and warning that the current game will be abandoned.
+. The timer pauses while the dialog is open.
+
+If the player confirms:
+
+. The current game is discarded.
+. A fresh board is created at the selected difficulty.
+. The game enters the Ready state.
+
+If the player cancels:
+
+. The current board and progress are retained.
+. The previously selected difficulty remains selected.
+. The timer resumes when the player selects Cancel.
+
+== 7. Starting a New Game or Restarting
+
+The application provides one persistent New Game / Reset control, represented by the central smiley-style button.
+
+It performs the same fundamental action in every game state: creating a fresh game at the currently selected difficulty.
+
+=== 7.1. Ready, Won, or Lost State
+
+Selecting the button immediately creates a fresh game at the same difficulty.
+
+No confirmation is required.
+
+=== 7.2. In Progress State
+
+Restarting would discard the current game.
+
+Therefore:
+
+. The player selects the New Game / Reset button.
+. The application displays a confirmation dialog.
+. The timer pauses while the dialog is open.
+
+If the player confirms, the current game is discarded and a fresh game is created at the same difficulty.
+
+If the player cancels, the current board and progress are retained and the timer resumes.
+
+== 8. Playing the Game
+
+The game board is operated using the mouse.
+
+=== 8.1. Revealing Fields
+
+The player reveals an unrevealed, unflagged field using the left mouse button.
+
+Possible outcomes:
+
+* A numbered field is revealed and displays the number of adjacent mines.
+* An empty field is revealed and triggers automatic expansion into eligible neighbouring fields.
+* A mine is revealed and the game is lost.
+
+Already revealed fields have no effect when clicked.
+
+=== 8.2. Placing and Removing Flags
+
+The player uses the right mouse button to place or remove flags.
+
+* Right-clicking an unrevealed, unflagged field places a flag if a flag position is available.
+* Right-clicking a flagged field removes its flag.
+* Right-clicking a revealed field has no effect.
+
+The remaining-flags counter is calculated as the configured mine count minus the number of placed flags.
+
+The number of placed flags cannot exceed the configured mine count.
+
+=== 8.3. Attempting to Place Too Many Flags
+
+When the remaining-flags counter reaches zero, the player cannot place additional flags.
+
+If the player attempts to place another flag:
+
+* No flag is placed.
+* The counter remains unchanged.
+* The counter briefly flashes to provide feedback.
+
+No error message or disruptive notification is displayed.
+
+=== 8.4. Attempting to Reveal a Flagged Field
+
+A flagged field cannot be revealed.
+
+If the player left-clicks a flagged field:
+
+* The field remains flagged.
+* The field is not revealed.
+* The field briefly flashes to indicate why the action had no effect.
+
+The player must explicitly remove the flag before revealing the field.
+
+=== 8.5. Empty-Area Expansion
+
+When the player reveals an empty field, the application automatically reveals eligible neighbouring fields.
+
+Expansion continues until numbered boundary fields are reached.
+
+Flagged fields are never revealed automatically. However, a flagged field does not prevent other eligible neighbouring fields from being revealed.
+
+== 9. Winning the Game
+
+The player wins when all non-mine fields have been revealed.
+
+Upon victory:
+
+. The game enters the Won state.
+. All remaining mines are automatically flagged.
+. The timer stops.
+. The application displays clear visual feedback indicating success.
+. The application evaluates the completion time for leaderboard qualification.
+
+If the result qualifies for the top ten of the corresponding difficulty, the player is prompted to enter a name.
+
+Entering a name is optional. Closing the prompt without submitting a name is treated as an empty name.
+
+Results that do not qualify are not added to the leaderboard.
+
+== 10. Losing the Game
+
+The player loses when a mine is revealed.
+
+Upon defeat:
+
+. The game enters the Lost state.
+. The timer stops.
+. All mines are revealed.
+. The mine that caused the loss is visually distinguished using a stronger red treatment.
+. Incorrectly placed flags are visually distinguished from correctly placed flags.
+. The application displays clear visual feedback indicating that the game has ended.
+
+The visual treatment of the triggered mine and incorrectly placed flags will be established during visual design.
+
+== 11. Viewing High Scores
+
+The player can open the High Scores popup using the leaderboard icon.
+
+The popup displays the leaderboard for the currently selected difficulty.
+
+The leaderboard contains three columns:
+
+* Rank.
+* Player.
+* Time.
+
+Ten positions are always displayed, including empty positions.
+
+=== 11.1. Modal Behaviour
+
+The High Scores popup is modal.
+
+While it is open:
+
+* All other game controls are unavailable.
+* The game board cannot be interacted with.
+* Difficulty cannot be changed.
+* The game cannot be restarted.
+* The popup can be dismissed using its Close button or the Escape key.
+* Clicking outside the popup does not close it.
+
+If the game was In Progress when the popup was opened, the timer pauses immediately and remains paused until the popup is closed.
+
+The time spent with the popup open does not count towards the game time.
+
+Opening or closing the popup in the Ready, Won, or Lost state does not affect the timer.
+
+== 12. Persistent Interface Elements
+
+The following elements remain visible regardless of the current game state:
+
+* Difficulty selection controls.
+* New Game / Reset control.
+* Remaining-flags counter.
+* Game timer.
+* High Scores control.
+
+The High Scores popup is an exception to normal control availability: while it is open, all other controls are disabled.
+
+The game board remains the primary interaction area whenever no modal dialog is open.
+
+== 13. Interaction and Visual Feedback Principles
+
+The interface should provide feedback that is clear, immediate, and proportional to the player's action.
+
+In particular:
+
+* The selected difficulty must be visually distinguishable.
+* Revealed fields, numbered fields, flags, and mines must be visually distinguishable.
+* The mine that caused defeat must be more prominently highlighted than other mines.
+* Incorrectly placed flags must be distinguishable from correctly placed flags after defeat.
+* Attempts to perform unavailable actions should receive contextual visual feedback without interrupting gameplay.
+* Confirmation dialogs must clearly communicate the consequences of the action and provide explicit confirmation and cancellation controls.
+
+The flashing feedback used for unavailable actions should be brief and subtle. Exact animation and visual treatment remain subject to visual design and accessibility review.
+
+== 14. Scope and Limitations
+
+The initial release focuses on desktop and laptop browser use.
+
+The application uses mouse-based gameplay. Full keyboard operation of the game is outside the initial release scope.
+
+The initial interface concept does not prescribe exact colours, typography, icons, animations, or dimensions.
+
+Chording, localization, online leaderboards, and saving unfinished games remain outside the initial release scope.
+
+== 15. Related Documents
+
+* Project Scope
+* Functional Requirements
+* Non-Functional Requirements
+* Acceptance Criteria
+* Test Strategy
