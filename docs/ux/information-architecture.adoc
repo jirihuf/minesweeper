@@ -1,0 +1,316 @@
+= Minesweeper – Information Architecture and Interface Structure
+:revnumber: 0.1
+:revdate: 2026-12-26
+:revremark: Approved
+:toc:
+
+== 1. Purpose
+
+This document defines the information architecture and conceptual interface structure of the Minesweeper application.
+
+It establishes the organization, hierarchy and functional relationships of interface elements based on the approved functional requirements and user flows.
+
+It serves as a foundation for subsequent wireframing and visual interface design.
+
+Exact dimensions, spacing, colours, typography and visual assets are outside the scope of this document.
+
+== 2. Design Principles
+
+The interface shall follow these principles:
+
+* Gameplay is the primary focus of the application.
+* Essential information and controls remain visible and readily accessible.
+* Interface elements are organized into logical functional groups.
+* The interface avoids unnecessary information and visual clutter.
+* Players are allowed to discover game characteristics naturally through gameplay.
+* Interface organization remains consistent across all difficulty levels.
+* Modal dialogs temporarily take precedence over the main interface when player attention or interaction is required.
+
+== 3. Interface Inventory
+
+The application contains the following interface elements:
+
+[cols="1,2",options="header"]
+|===
+|Category
+|Interface elements
+
+|Game controls
+|Difficulty selection, selected difficulty indication, New Game / Reset
+
+|Game information and performance
+|Remaining-mine counter, timer, High Scores access
+
+|Gameplay area
+|Game board and individual cells
+
+|Game feedback
+|Victory indication, defeat indication, feedback for invalid actions
+
+|Modal dialogs
+|Restart confirmation, difficulty change confirmation, High Scores, player name entry
+|===
+
+== 4. Information Hierarchy
+
+The main interface is organized into two hierarchical levels.
+
+=== 4.1. Primary Level
+
+The game board constitutes the primary interface element.
+
+It is the principal interaction area and shall remain the main focus of the application.
+
+=== 4.2. Secondary Level
+
+The secondary level contains all persistent controls and supporting game information:
+
+* Difficulty selection.
+* New Game / Reset.
+* Remaining-mine counter.
+* Timer.
+* High Scores access.
+
+No further hierarchical distinction is established between these elements.
+
+Equal hierarchical priority does not imply identical visual representation, dimensions or styling.
+
+=== 4.3. Temporary Hierarchy Override
+
+Modal dialogs temporarily override the main interface hierarchy.
+
+While a modal dialog is displayed, the dialog becomes the primary focus and interaction with the underlying interface is unavailable.
+
+== 5. Functional Grouping
+
+=== 5.1. Game Controls
+
+This group contains elements governing the basic operation of the game:
+
+* Difficulty selection.
+* New Game / Reset.
+
+Game configuration and game management are treated as a single functional group.
+
+=== 5.2. Game Information and Performance
+
+This group contains elements providing information about the current game and access to recorded performance:
+
+* Remaining-mine counter.
+* Timer.
+* High Scores access.
+
+=== 5.3. Gameplay Area
+
+The gameplay area contains the game board and its individual cells.
+
+It supports the primary gameplay interactions, including revealing cells and placing or removing flags.
+
+Game-related visual feedback is integrated into the main interface and gameplay area.
+
+== 6. Information Presentation
+
+=== 6.1. Difficulty
+
+The application provides three difficulty selection controls:
+
+* Beginner.
+* Intermediate.
+* Expert.
+
+The currently selected difficulty is clearly indicated.
+
+Board dimensions and the configured total number of mines are not displayed explicitly.
+
+Players can discover the characteristics of each difficulty through the visible game board, the remaining-mine counter and gameplay.
+
+=== 6.2. Current Game Information
+
+The remaining-mine counter and timer remain visible throughout the game lifecycle.
+
+A separate textual indication of the current game state is not required.
+
+Game states and outcomes are communicated through the visual representation of the interface.
+
+=== 6.3. High Scores
+
+High Scores are accessible through a persistent interface control.
+
+Detailed leaderboard information is presented in a modal dialog rather than permanently occupying space in the main interface.
+
+== 7. Main Interface Structure
+
+The main interface consists of two principal regions:
+
+* Control panel.
+* Gameplay area.
+
+The control panel contains both secondary functional groups: Game Controls and Game Information and Performance.
+
+The gameplay area is positioned below the control panel.
+
+The conceptual structure is as follows:
+
+[literal]
+....
++----------------------------------+
+|          Control panel           |
+|                                  |
+| Beginner  Intermediate  Expert  |
+|                                  |
+|         New Game / Reset         |
+|                                  |
+| Mine counter  High Scores  Timer |
++----------------------------------+
+
++----------------------------------+
+|                                  |
+|                                  |
+|            Game board            |
+|                                  |
+|                                  |
++----------------------------------+
+....
+
+The representation illustrates the logical organization of interface elements rather than their final dimensions or visual appearance.
+
+Functional groups do not necessarily require visible boundaries, headings or separate containers.
+
+== 8. Structural Consistency Across Difficulties
+
+The control panel and gameplay area share a common horizontal center within the available viewport.
+
+=== 8.1. Control Panel
+
+The control panel retains the same width, dimensions and internal arrangement across all difficulty levels.
+
+Its dimensions are independent of the dimensions of the game board.
+
+The control panel remains horizontally centered.
+
+The control panel may be wider or narrower than the game board, depending on the selected difficulty.
+
+=== 8.2. Game Board
+
+The dimensions of individual cells remain consistent across difficulty levels.
+
+The overall dimensions of the game board are determined by the number of rows and columns associated with the selected difficulty.
+
+The game board remains horizontally centered.
+
+Changing the difficulty therefore changes the dimensions of the gameplay area without changing the structure or dimensions of the control panel.
+
+=== 8.3. Viewport Considerations
+
+The interface makes use of the available browser viewport within the supported desktop and laptop environment.
+
+The width of the control panel is not constrained by the width of the game board.
+
+Exact interface dimensions and behaviour under reduced viewport sizes are addressed during subsequent interface design.
+
+== 9. Modal Interface Structure
+
+Modal dialogs are divided into two functional categories:
+
+* Decision dialogs.
+* Information dialogs.
+
+All modal dialogs prevent interaction with the underlying interface while displayed.
+
+=== 9.1. Restart Confirmation
+
+Category:: Decision dialog.
+
+Information::
+* Warning that the current game progress will be abandoned.
+
+Available actions::
+* Confirm.
+* Cancel.
+
+=== 9.2. Difficulty Change Confirmation
+
+Category:: Decision dialog.
+
+Information::
+* Target difficulty.
+* Warning that the current game progress will be abandoned.
+
+Available actions::
+* Confirm.
+* Cancel.
+
+=== 9.3. High Scores
+
+Category:: Information dialog.
+
+Information::
+* Current difficulty.
+* Ranking positions.
+* Player names.
+* Completion times.
+
+Available actions::
+* Close.
+
+The dialog presents the leaderboard associated with the currently selected difficulty.
+
+=== 9.4. Player Name Entry
+
+Category:: Decision dialog.
+
+Information::
+* Indication that the completed game qualifies for the leaderboard.
+* Optional player name entry.
+
+Available actions::
+* Save.
+* Close.
+
+Closing the dialog without entering a name does not prevent the qualifying result from being recorded.
+
+== 10. Game Outcome Presentation
+
+Victory and defeat are communicated directly through the main interface.
+
+Dedicated victory and defeat dialogs are not provided.
+
+[cols="1,2,2",options="header"]
+|===
+|Outcome
+|Main interface feedback
+|Modal dialog
+
+|Defeat
+|Defeat indication and revealed mines.
+|None.
+
+|Victory without leaderboard qualification
+|Victory indication and automatically flagged remaining mines.
+|None.
+
+|Victory with leaderboard qualification
+|Victory indication and automatically flagged remaining mines.
+|Player name entry.
+|===
+
+The player name entry dialog is triggered by leaderboard qualification rather than victory itself.
+
+After dismissing the dialog, the player can inspect the completed game board.
+
+== 11. Subsequent Design Activities
+
+The following aspects are addressed during subsequent UX design activities:
+
+* Low-fidelity interface wireframes.
+* Exact interface dimensions and proportions.
+* Spacing and alignment.
+* Behaviour under viewport constraints.
+* Visual representation of game elements.
+* Icons and visual assets.
+* Colours and typography.
+* Visual feedback mechanisms.
+* Detailed dialog layouts.
+* Usability and accessibility evaluation.
+
+These activities build upon the information architecture established in this document.
