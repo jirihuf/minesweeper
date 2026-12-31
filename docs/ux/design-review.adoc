@@ -1,0 +1,419 @@
+= UX Design Review
+:revnumber: 0.1
+:revdate: 2026-12-31
+:status: Approved
+
+== 1. Purpose
+
+This document records the findings and decisions resulting from the review of the initial low-fidelity wireframes for the Minesweeper application.
+
+The purpose of the review was to:
+
+* Evaluate the proposed interface against the approved requirements.
+* Identify usability concerns and opportunities for improvement.
+* Evaluate visual consistency and interaction patterns.
+* Identify missing or insufficiently defined behaviour.
+* Record decisions requiring further design, implementation or requirements reconciliation.
+
+== 2. Review Method
+
+The review was conducted collaboratively by the Project Owner and the AI Development Partner.
+
+The initial low-fidelity wireframes served as the basis for the evaluation.
+
+Individual findings were discussed, challenged and evaluated before decisions were made.
+
+The review represents a design evaluation rather than independent user testing.
+
+== 3. Reference Materials
+
+* Functional requirements
+* Non-functional requirements
+* Acceptance criteria
+* User flows
+* Information architecture
+* Low-fidelity interface wireframes
+
+== 4. Review Findings
+
+=== UX-01: Horizontal Alignment
+
+The control panel and game board shall share a common horizontal centre, regardless of the selected difficulty.
+
+The alignment was corrected in the main game-state wireframes.
+
+Modal wireframes were intentionally left unchanged in this respect because their primary purpose is to communicate dialog structure and behaviour.
+
+Disposition:: Accepted and addressed.
+
+=== UX-02: Vertical Positioning
+
+The application shall retain a top-aligned layout.
+
+The vertical position of the control panel shall remain consistent across difficulty levels.
+
+Disposition:: Existing design retained.
+
+=== UX-03: Game Board Dimensions and Scaling
+
+The default cell dimensions shall be 32 x 32 pixels.
+
+Cell dimensions shall remain consistent across difficulty levels under normal viewport conditions.
+
+The interface shall support automatic reduction in size when the available viewport cannot accommodate the default layout.
+
+Minimum dimensions and the exact scaling mechanism shall be determined during implementation.
+
+Mobile devices remain outside the scope of the initial release.
+
+Disposition:: Accepted; implementation details pending.
+
+=== UX-04: Passive Displays and Interactive Controls
+
+The remaining-flags counter and timer shall have a flat visual appearance.
+
+Interactive controls shall be visually distinguishable from passive information displays.
+
+Disposition:: Accepted.
+
+=== UX-05: Icon Discoverability
+
+The smiley icon shall be retained for the New Game control.
+
+The star icon originally proposed for High Scores shall be replaced with a trophy icon.
+
+Descriptive tooltips shall support the discoverability of icon-based controls.
+
+Disposition:: Accepted.
+
+=== UX-06: Selected Difficulty
+
+The selected difficulty shall be visually distinguished using a stronger border and bold text.
+
+The indication shall remain visible until another difficulty is successfully selected.
+
+The indication shall not depend exclusively on colour.
+
+Disposition:: Accepted.
+
+=== UX-07: Communication of Game States
+
+Victory and defeat shall be communicated through the appearance of the game board, the New Game icon and the stopped timer.
+
+No additional visible game-state text or dedicated victory or defeat dialog is required.
+
+A qualifying victory may trigger the player name-entry dialog.
+
+Disposition:: Existing design retained.
+
+=== UX-08: Covered and Revealed Cells
+
+Covered and flagged cells shall have a raised visual appearance.
+
+Revealed cells shall have a flat visual appearance.
+
+This distinction shall support recognition of cell states and available gameplay interactions.
+
+Disposition:: Accepted.
+
+=== UX-09: Number Representation
+
+Numbered cells shall use colour-coded digits following traditional Minesweeper conventions.
+
+The digit itself shall remain the primary carrier of information.
+
+Exact colour values and contrast shall be evaluated during visual design and implementation.
+
+Disposition:: Accepted.
+
+=== UX-10: Mines and Incorrect Flags
+
+The following visual conventions shall apply when a game ends in defeat:
+
+* Ordinary mines: mine symbol on a flat cell.
+* Triggered mine: mine symbol on a red background with a prominent outline.
+* Correctly placed flags: flag symbol on a raised cell.
+* Incorrectly placed flags: crossed-out flag symbol on a flat cell.
+
+The triggered mine shall be distinguishable without relying exclusively on colour.
+
+Disposition:: Accepted.
+
+=== UX-11: Invalid Action Feedback
+
+Invalid-action feedback shall be provided close to the source of the invalid action.
+
+* Attempting to place a flag when no flags remain shall cause the remaining-flags counter to flash briefly.
+* Attempting to reveal a flagged cell shall cause the affected cell to flash briefly.
+
+Feedback shall be non-blocking and shall not alter the game state.
+
+This replaces the previously agreed behaviour of flashing the remaining-flags counter for both actions.
+
+Disposition:: Accepted; requirements reconciliation required.
+
+=== UX-12: Cell Hover Feedback
+
+Subtle hover feedback for interactive covered and flagged cells is provisionally accepted.
+
+Revealed cells shall not provide hover feedback.
+
+Hover feedback shall be disabled after the game ends and while a modal dialog is open.
+
+The usefulness and visual impact of hover feedback shall be evaluated in the functioning application before final approval.
+
+Disposition:: Provisionally accepted; validation pending.
+
+=== UX-13: Modal Backdrop and Interaction
+
+Modal dialogs shall visually separate themselves from the underlying interface using a darkened backdrop.
+
+Clicking outside a modal dialog shall have no effect.
+
+The underlying interface shall remain non-interactive while a modal dialog is open.
+
+Dialogs shall be dismissed using their designated controls or the Escape key.
+
+Disposition:: Accepted.
+
+=== UX-14: Restart Confirmation Dialog
+
+Cancel and Restart shall have equal visual prominence.
+
+Both buttons shall combine an icon with descriptive text:
+
+* Cancel: cross icon.
+* Restart: circular arrow icon.
+
+Cancel shall receive initial keyboard focus.
+
+Pressing Escape shall be equivalent to selecting Cancel.
+
+Disposition:: Accepted.
+
+=== UX-15: Difficulty Change Confirmation Dialog
+
+Cancel and Change difficulty shall have equal visual prominence.
+
+Both buttons shall combine an icon with descriptive text:
+
+* Cancel: cross icon.
+* Change difficulty: bidirectional arrow icon.
+
+Cancel shall receive initial keyboard focus.
+
+Pressing Escape shall be equivalent to selecting Cancel.
+
+Disposition:: Accepted.
+
+=== UX-16: Player Name Entry and Result Recording
+
+Recording a qualifying result shall require an explicit player decision.
+
+* Save with a player name shall record the named result.
+* Save without a player name shall record an anonymous result.
+* Cancel shall discard the qualifying result entirely.
+* Escape shall be equivalent to selecting Cancel.
+* Clicking outside the dialog shall have no effect.
+
+The Cancel button shall use a cross icon.
+
+The Save button shall use a checkmark icon.
+
+Both buttons shall have equal visual prominence.
+
+This replaces the previously agreed behaviour of automatically recording a qualifying result when the name-entry dialog is dismissed.
+
+Disposition:: Accepted; requirements reconciliation required.
+
+=== UX-17: Player Name Length
+
+Player names shall be optional and limited to a maximum of 35 characters.
+
+The input control shall prevent entry beyond the permitted length, including pasted text.
+
+Leaderboard entries shall retain consistent, single-line row heights.
+
+Visual truncation using an ellipsis shall prevent names from overlapping adjacent columns when necessary.
+
+Column padding shall be retained.
+
+Disposition:: Accepted; requirements reconciliation required.
+
+=== UX-18: Leaderboard Column Alignment
+
+Leaderboard columns and their respective headers shall use the following alignment:
+
+* Rank: centred.
+* Player: left-aligned.
+* Time: right-aligned.
+
+Alternating row backgrounds shall be retained.
+
+Disposition:: Accepted.
+
+=== UX-19: Anonymous and Unoccupied Leaderboard Entries
+
+Named results shall display the recorded player name in regular text.
+
+Anonymous results shall display the label _Anonymous_ in italics.
+
+Unoccupied leaderboard positions shall display dashes instead of player names and recorded times.
+
+Anonymous results shall retain an empty player name in storage. The displayed label shall be a presentation convention only.
+
+Disposition:: Accepted.
+
+=== UX-20: Time Formatting
+
+Elapsed time shall use a digital minutes-and-seconds format (M:SS).
+
+Examples:
+
+* 0:00
+* 0:24
+* 1:02
+* 60:08
+
+The format shall be consistent across the game timer, leaderboards and qualifying-result dialog.
+
+Minutes may exceed 59.
+
+No decimal places shall be displayed.
+
+Tabular numerals should be used to maintain consistent digit widths.
+
+No gameplay time limit shall be introduced in the initial release.
+
+Disposition:: Accepted; requirements reconciliation required.
+
+=== UX-21: High Scores Dialog Dismissal
+
+The High Scores dialog shall provide a single Close button in the bottom-right corner.
+
+The button shall combine a cross icon with descriptive text.
+
+No additional top-right dismissal control is required.
+
+Escape shall be equivalent to selecting Close.
+
+Disposition:: Accepted.
+
+=== UX-22: Leaderboard Difficulty Scope
+
+The High Scores dialog shall display results exclusively for the currently selected difficulty.
+
+The difficulty shall be identified in the dialog title.
+
+Independent difficulty selection within the High Scores dialog shall not be provided.
+
+Disposition:: Existing design retained.
+
+=== UX-23: Completed Game Board Appearance
+
+Unrevealed safe cells shall retain their raised appearance after defeat.
+
+Revealed cells shall retain their flat appearance.
+
+All gameplay interactions shall be disabled after the game ends.
+
+Hover and pressed-state feedback shall also be disabled.
+
+Persistent controls shall remain available outside modal dialogs.
+
+Disposition:: Accepted.
+
+=== UX-24: Tooltip Consistency
+
+The following static tooltips shall be provided:
+
+* Smiley button: New game.
+* Remaining-flags counter: Remaining flags.
+* Trophy button: High scores.
+* Timer: Elapsed time.
+
+Tooltip wording shall not change depending on the game state.
+
+Disposition:: Accepted.
+
+=== UX-25: Overall Visual Consistency
+
+The reviewed interface shall follow these general visual principles:
+
+* Clear distinction between interactive controls and passive displays.
+* Clear distinction between covered and revealed cells.
+* Functional rather than purely decorative use of colour.
+* Consistent use of icons and descriptive text in dialog buttons.
+* Explicit confirmation before abandoning an active game.
+* Consistent modal interaction patterns.
+* Context-specific, non-disruptive interaction feedback.
+* Preservation of meaningful game-state information after a game ends.
+
+Exact graphical assets, colours, typography, spacing and animation details shall be addressed during subsequent UX activities and implementation.
+
+Disposition:: Accepted.
+
+== 5. Requirements Reconciliation
+
+The following findings introduce or modify behaviour that must be reconciled with the existing requirements baseline:
+
+[cols="1,3",options="header"]
+|===
+|Finding
+|Change
+
+|UX-03
+|Automatic interface scaling.
+
+|UX-11
+|Context-specific invalid-action feedback.
+
+|UX-13
+|Consistent modal dismissal behaviour.
+
+|UX-16
+|Explicit saving or discarding of qualifying results.
+
+|UX-17
+|Maximum player name length of 35 characters.
+
+|UX-19
+|Explicit presentation of anonymous results.
+
+|UX-20
+|Digital time formatting.
+
+|UX-23
+|Disabled gameplay and interaction feedback after game completion.
+|===
+
+Other affected visual and interaction requirements shall also be reviewed where applicable.
+
+The reconciliation shall be performed before the UX epic is closed.
+
+== 6. Outstanding Design and Validation Activities
+
+* Define final visual representations of game elements.
+* Create the required icons and graphical assets.
+* Evaluate visual clarity, colour contrast and consistency.
+* Refine interaction feedback and dialog presentation.
+* Evaluate the final leaderboard presentation.
+* Determine minimum supported cell dimensions and scaling behaviour.
+* Evaluate provisional cell hover feedback in the functioning application.
+* Reconcile affected requirements, acceptance criteria and UX documentation.
+
+A separate set of high-fidelity wireframes is not required.
+
+Existing wireframes may be refined where necessary to communicate significant design decisions.
+
+== 7. Conclusion
+
+The review identified opportunities to improve visual clarity, interaction consistency and usability without introducing unnecessary interface complexity.
+
+The overall interface structure remains suitable for the intended application.
+
+Several functional changes were identified and accepted. These changes shall be incorporated into the requirements baseline before completion of the UX epic.
+
+The reviewed design provides a suitable basis for the remaining UX activities and subsequent application development.
+
+Final usability validation shall be performed using the functioning application.
