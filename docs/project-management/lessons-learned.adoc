@@ -1,0 +1,62 @@
+= Minesweeper – Lessons Learned
+:revnumber: 0.1
+:revdate: 2026-12-31
+:toc:
+
+== Introduction
+
+This document captures observations, experiences and lessons learned throughout the Minesweeper project.
+
+Its purpose is to support continuous improvement, provide material for the final project retrospective and serve as a foundation for an article summarizing the project.
+
+== Requirements analysis and preparation
+
+Date:: 2026-12-31
+
+The amount of time invested in the initial project phases was greater than I originally anticipated, particularly considering the relatively simple nature of the application.
+
+However, as the project progressed into UX design, the value of defining functional requirements, acceptance criteria and expected application behaviour became increasingly apparent.
+
+The preparation helped establish a clear understanding of the product before implementation and provided a foundation for subsequent design and development decisions.
+
+The effectiveness of this preparation should be reassessed after implementation.
+
+== Learning UX design tools
+
+Date:: 2026-12-31
+
+Learning to work with Penpot was considerably easier than I had anticipated.
+
+The concepts of nested boards, containers, components and layout mechanisms were intuitive and relatively easy to grasp.
+
+Working with Flex and Grid layouts also helped me understand how individual interface elements can be organized, positioned and managed within a hierarchical structure.
+
+This experience provided knowledge that is transferable to application development, particularly to the implementation of web interfaces using CSS.
+
+== Adapting the UX process to project needs
+
+Date:: 2026-12-31
+
+I realized that the UX phase does not necessarily need to define every aspect of the final user interface before implementation begins.
+
+While providing developers with a complete high-fidelity design can be valuable in projects involving separate design and development teams, the benefits are less significant in my particular circumstances.
+
+As I perform both the UX design and development roles, communication and feedback between these activities are straightforward. Design decisions can be revisited and refined during implementation without significant coordination overhead.
+
+Creating a separate high-fidelity design could therefore introduce unnecessary work and potentially hinder progress rather than facilitate it.
+
+The lesson is not that high-fidelity designs are unnecessary, but that the level of design detail should reflect the project's complexity, team structure and communication needs.
+
+Established development practices should be understood and applied deliberately rather than followed mechanically.
+
+== Enjoyment and motivation
+
+Date:: 2026-12-31
+
+One of the most positive aspects of the project is how much I enjoy working on it.
+
+The enjoyment comes not only from the prospect of delivering a functioning application but also from the process itself: learning new concepts, exploring unfamiliar tools, making design decisions and gradually understanding how individual development activities fit together.
+
+The project has reinforced the idea that learning and professional development can be intrinsically rewarding, independently of the final product.
+
+This is an important aspect of the project, particularly because its primary objectives include learning and gaining practical experience rather than delivering software within a fixed deadline.
