@@ -1,0 +1,287 @@
+= Visual Representation of Game Elements
+:revnumber: 0.1
+:revdate: 2027-01-01
+:status: Approved
+
+== 1. Purpose
+
+This document defines the visual representation of game elements and establishes a consistent visual language for the Minesweeper application.
+
+It builds upon the decisions recorded in the UX Design Review.
+
+== 2. General Visual Direction
+
+The application shall adopt a modern classic visual style, combining recognizable traditional Minesweeper elements with contemporary visual treatment.
+
+The following principles shall apply:
+
+* Soft, neutral background colours.
+* Subtle bevels for covered cells.
+* Flat surfaces for revealed cells and passive information displays.
+* Clean and simplified graphical assets.
+* Traditional number colour associations.
+* Selective use of colour to communicate meaning.
+* Sans-serif typography.
+* Minimal decorative elements.
+
+== 3. Icon Style
+
+Icons shall follow a consistent graphical style with comparable proportions, line thickness and visual complexity.
+
+Gameplay icons may use colour to reinforce recognition.
+
+Utility and dialog action icons shall use monochrome outlines.
+
+== 4. New Game Control
+
+The New Game control shall use a yellow smiley with a dark outline.
+
+[cols="1,2",options="header"]
+|===
+|Game state
+|Expression
+
+|Ready
+|Happy
+
+|In Progress
+|Happy
+
+|Won
+|Celebratory expression with sunglasses
+
+|Lost
+|Sad expression with crossed eyes
+|===
+
+Three distinct graphical assets shall be provided.
+
+Transient expressions and animations are not required.
+
+The control shall retain its New Game functionality in all game states.
+
+== 5. Flag Representation
+
+The flag shall be represented by a red triangular flag with a dark pole and outline.
+
+The same base graphical asset shall be used for:
+
+* Flagged cells.
+* The remaining-flags counter.
+* Correctly placed flags after game completion.
+* Incorrectly placed flags, combined with an additional overlay.
+
+Incorrectly placed flags shall be represented by a full red cross over the standard flag icon.
+
+A light separating outline shall improve the distinction between the flag and the cross.
+
+== 6. Mine Representation
+
+The mine shall be represented by a dark circular body with rounded protrusions and a small white highlight.
+
+The same graphical asset shall be used for ordinary and triggered mines.
+
+The triggered mine shall be distinguished by the cell background and a prominent border rather than by a separate graphical asset.
+
+== 7. Number Representation
+
+Numbered cells shall display bold, sans-serif digits.
+
+Traditional Minesweeper colour associations shall be retained using a softer colour palette.
+
+[cols="1,2,2",options="header"]
+|===
+|Number
+|Colour
+|Initial colour value
+
+|1
+|Blue
+|#2458B8
+
+|2
+|Green
+|#237A38
+
+|3
+|Red
+|#C43D3D
+
+|4
+|Dark blue
+|#343480
+
+|5
+|Dark red
+|#852C2C
+
+|6
+|Teal
+|#167575
+
+|7
+|Charcoal
+|#222222
+
+|8
+|Grey
+|#666666
+|===
+
+Numbers shall be rendered as text rather than graphical assets.
+
+Colour shall supplement the numerical information rather than replace it.
+
+The palette shall be validated for contrast and legibility.
+
+== 8. Cell Surfaces
+
+The default cell dimensions shall be 32 x 32 pixels.
+
+Cells shall have square corners and no gaps between neighbouring cells.
+
+Covered cells shall have a subtle raised appearance.
+
+Revealed cells shall have a flat appearance.
+
+=== Initial Styling Values
+
+[cols="2,1",options="header"]
+|===
+|Property
+|Value
+
+|Covered cell background
+|#DCE0E5
+
+|Revealed cell background
+|#FAFAFA
+
+|Bevel thickness
+|2 px
+
+|Bevel highlight
+|#F8F9FA
+
+|Bevel shadow
+|#A1A7AE
+
+|Grid border
+|#ADB3BA
+
+|Triggered mine background
+|#E88989
+
+|Triggered mine border
+|#A62929
+|===
+
+These values represent the initial visual baseline and may be refined during visual evaluation and implementation.
+
+== 9. Cell Representation Overview
+
+[cols="2,1,3",options="header"]
+|===
+|Cell state
+|Surface
+|Content
+
+|Covered
+|Raised
+|None
+
+|Revealed empty
+|Flat
+|None
+
+|Revealed numbered
+|Flat
+|Colour-coded digit
+
+|Flagged
+|Raised
+|Flag icon
+
+|Ordinary revealed mine
+|Flat
+|Mine icon
+
+|Triggered mine
+|Flat
+|Mine icon, red background and prominent border
+
+|Incorrectly placed flag
+|Flat
+|Flag icon with full cross overlay
+
+|Correctly placed flag after defeat
+|Raised
+|Flag icon
+
+|Unrevealed safe cell after defeat
+|Raised
+|None
+|===
+
+The raised appearance of a cell after game completion does not imply continued interactivity.
+
+== 10. Utility and Dialog Icons
+
+[cols="2,2",options="header"]
+|===
+|Element
+|Icon
+
+|High Scores
+|Trophy
+
+|Timer
+|Clock
+
+|Cancel
+|Cross
+
+|Close
+|Cross
+
+|Restart
+|Circular arrow
+
+|Change difficulty
+|Bidirectional arrow
+
+|Save
+|Checkmark
+|===
+
+Utility and dialog icons shall use a monochrome outline style.
+
+Dialog action icons shall be accompanied by descriptive text.
+
+== 11. Implementation Principles
+
+Graphical assets shall be reusable and independent of individual game states wherever possible.
+
+Cell backgrounds, borders, bevels and other surface properties shall be implemented using CSS.
+
+Numbers shall be rendered as styled text.
+
+Icons shall use scalable vector graphics (SVG).
+
+Composite visual representations, such as incorrectly placed flags, should reuse existing graphical assets.
+
+The visual representation of a game element shall be derived from its underlying application state.
+
+== 12. Outstanding Validation
+
+The following aspects shall be evaluated during subsequent UX activities and implementation:
+
+* Colour contrast.
+* Icon legibility at actual cell dimensions.
+* Icon legibility when the interface is scaled down.
+* Consistency of graphical assets.
+* Visual distinction between cell states.
+* Final typography and graphical proportions.
+* Overall visual clarity of the functioning application.
+
+No additional Penpot wireframes are required.
