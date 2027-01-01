@@ -1,0 +1,54 @@
+= Graphical Assets
+
+== Custom Gameplay Icons
+
+The icons in the `game/` directory were created specifically
+for the Minesweeper project with AI assistance.
+
+Their visual representation follows the project's UX
+specification.
+
+See link:../../../docs/ux/visual-representation.adoc[Visual Representation of Game Elements].
+
+== Third-Party Icons
+
+The icons in the `lucide/` directory originate from
+the Lucide icon library.
+
+* Project: https://lucide.dev/
+* Source: https://github.com/lucide-icons/lucide
+* Version: 0.468.0
+* Licence: link:lucide/LICENSE[Original licence and copyright notices]
+
+[cols="1,2",options="header"]
+|===
+|Asset
+|Application usage
+
+|trophy.svg
+|High Scores
+
+|clock.svg
+|Elapsed time
+
+|x.svg
+|Cancel, Close and incorrect flag overlay
+
+|rotate-cw.svg
+|Restart confirmation
+
+|arrow-left-right.svg
+|Difficulty change confirmation
+
+|check.svg
+|Save
+|===
+
+The third-party SVG files are stored locally to avoid
+external runtime dependencies.
+
+== Maintenance
+
+When updating third-party assets, retain the applicable
+licence and copyright notices and update the version
+information in this document.

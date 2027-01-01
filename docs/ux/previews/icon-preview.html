@@ -1,0 +1,309 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minesweeper – Icon Preview</title>
+
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #F5F5F5;
+            color: #343A40;
+            margin: 32px;
+        }
+
+        table {
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ADB3BA;
+            padding: 12px 20px;
+            text-align: center;
+        }
+
+        th {
+            background: #DCE0E5;
+        }
+
+        td:first-child {
+            text-align: left;
+        }
+
+        img {
+            vertical-align: middle;
+        }
+
+        .size-16 img { width: 16px; height: 16px; }
+        .size-20 img { width: 20px; height: 20px; }
+        .size-24 img { width: 24px; height: 24px; }
+        .size-32 img { width: 32px; height: 32px; }
+        .size-48 img { width: 48px; height: 48px; }
+
+        .samples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .sample {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cell {
+            width: 32px;
+            height: 32px;
+            box-sizing: border-box;
+            display: grid;
+            place-items: center;
+            border: 1px solid #ADB3BA;
+            background: #FAFAFA;
+        }
+
+        .cell img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .covered {
+            background: #DCE0E5;
+            box-shadow:
+                inset 2px 2px #F8F9FA,
+                inset -2px -2px #A1A7AE;
+        }
+
+        .triggered {
+            background: #E88989;
+            border: 2px solid #A62929;
+        }
+
+        .incorrect {
+            position: relative;
+        }
+
+        .incorrect::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            background: #B83232;
+            mask: url("../../../src/assets/icons/lucide/x.svg")
+                  center / contain no-repeat;
+            filter: drop-shadow(0 0 1px white);
+        }
+
+        .new-game {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #DCE0E5;
+            border: 1px solid #ADB3BA;
+            border-radius: 4px;
+        }
+
+        .new-game img {
+            width: 40px;
+            height: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Minesweeper – Icon Preview</h1>
+
+<p>Visual inspection of custom gameplay and Lucide utility assets.</p>
+
+<h2>1. Gameplay icons</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Asset</th>
+            <th>16 px</th>
+            <th>20 px</th>
+            <th>24 px</th>
+            <th>32 px</th>
+            <th>48 px</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Happy smiley</td>
+            <td class="size-16"><img src="../../../src/assets/icons/game/smiley-happy.svg" alt="Happy"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/game/smiley-happy.svg" alt="Happy"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/game/smiley-happy.svg" alt="Happy"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/game/smiley-happy.svg" alt="Happy"></td>
+            <td class="size-48"><img src="../../../src/assets/icons/game/smiley-happy.svg" alt="Happy"></td>
+        </tr>
+        <tr>
+            <td>Winning smiley</td>
+            <td class="size-16"><img src="../../../src/assets/icons/game/smiley-won.svg" alt="Won"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/game/smiley-won.svg" alt="Won"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/game/smiley-won.svg" alt="Won"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/game/smiley-won.svg" alt="Won"></td>
+            <td class="size-48"><img src="../../../src/assets/icons/game/smiley-won.svg" alt="Won"></td>
+        </tr>
+        <tr>
+            <td>Defeated smiley</td>
+            <td class="size-16"><img src="../../../src/assets/icons/game/smiley-lost.svg" alt="Lost"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/game/smiley-lost.svg" alt="Lost"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/game/smiley-lost.svg" alt="Lost"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/game/smiley-lost.svg" alt="Lost"></td>
+            <td class="size-48"><img src="../../../src/assets/icons/game/smiley-lost.svg" alt="Lost"></td>
+        </tr>
+        <tr>
+            <td>Flag</td>
+            <td class="size-16"><img src="../../../src/assets/icons/game/flag.svg" alt="Flag"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/game/flag.svg" alt="Flag"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/game/flag.svg" alt="Flag"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/game/flag.svg" alt="Flag"></td>
+            <td class="size-48"><img src="../../../src/assets/icons/game/flag.svg" alt="Flag"></td>
+        </tr>
+        <tr>
+            <td>Mine</td>
+            <td class="size-16"><img src="../../../src/assets/icons/game/mine.svg" alt="Mine"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/game/mine.svg" alt="Mine"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/game/mine.svg" alt="Mine"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/game/mine.svg" alt="Mine"></td>
+            <td class="size-48"><img src="../../../src/assets/icons/game/mine.svg" alt="Mine"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2. Utility icons</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Asset</th>
+            <th>16 px</th>
+            <th>20 px</th>
+            <th>24 px</th>
+            <th>32 px</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Trophy</td>
+            <td class="size-16"><img src="../../../src/assets/icons/lucide/trophy.svg" alt="Trophy"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/lucide/trophy.svg" alt="Trophy"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/lucide/trophy.svg" alt="Trophy"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/lucide/trophy.svg" alt="Trophy"></td>
+        </tr>
+        <tr>
+            <td>Clock</td>
+            <td class="size-16"><img src="../../../src/assets/icons/lucide/clock.svg" alt="Clock"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/lucide/clock.svg" alt="Clock"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/lucide/clock.svg" alt="Clock"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/lucide/clock.svg" alt="Clock"></td>
+        </tr>
+        <tr>
+            <td>Cross</td>
+            <td class="size-16"><img src="../../../src/assets/icons/lucide/x.svg" alt="Cross"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/lucide/x.svg" alt="Cross"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/lucide/x.svg" alt="Cross"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/lucide/x.svg" alt="Cross"></td>
+        </tr>
+        <tr>
+            <td>Restart</td>
+            <td class="size-16"><img src="../../../src/assets/icons/lucide/rotate-cw.svg" alt="Restart"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/lucide/rotate-cw.svg" alt="Restart"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/lucide/rotate-cw.svg" alt="Restart"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/lucide/rotate-cw.svg" alt="Restart"></td>
+        </tr>
+        <tr>
+            <td>Change difficulty</td>
+            <td class="size-16"><img src="../../../src/assets/icons/lucide/arrow-left-right.svg" alt="Change difficulty"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/lucide/arrow-left-right.svg" alt="Change difficulty"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/lucide/arrow-left-right.svg" alt="Change difficulty"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/lucide/arrow-left-right.svg" alt="Change difficulty"></td>
+        </tr>
+        <tr>
+            <td>Checkmark</td>
+            <td class="size-16"><img src="../../../src/assets/icons/lucide/check.svg" alt="Checkmark"></td>
+            <td class="size-20"><img src="../../../src/assets/icons/lucide/check.svg" alt="Checkmark"></td>
+            <td class="size-24"><img src="../../../src/assets/icons/lucide/check.svg" alt="Checkmark"></td>
+            <td class="size-32"><img src="../../../src/assets/icons/lucide/check.svg" alt="Checkmark"></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>3. Gameplay context – 32 px cells</h2>
+
+<div class="samples">
+
+    <div class="sample">
+        <div class="cell covered"></div>
+        <span>Covered</span>
+    </div>
+
+    <div class="sample">
+        <div class="cell"></div>
+        <span>Revealed</span>
+    </div>
+
+    <div class="sample">
+        <div class="cell covered">
+            <img src="../../../src/assets/icons/game/flag.svg" alt="Flag">
+        </div>
+        <span>Flagged</span>
+    </div>
+
+    <div class="sample">
+        <div class="cell">
+            <img src="../../../src/assets/icons/game/mine.svg" alt="Mine">
+        </div>
+        <span>Mine</span>
+    </div>
+
+    <div class="sample">
+        <div class="cell triggered">
+            <img src="../../../src/assets/icons/game/mine.svg" alt="Triggered mine">
+        </div>
+        <span>Triggered mine</span>
+    </div>
+
+    <div class="sample">
+        <div class="cell incorrect">
+            <img src="../../../src/assets/icons/game/flag.svg" alt="Incorrect flag">
+        </div>
+        <span>Incorrect flag</span>
+    </div>
+
+</div>
+
+<h2>4. New Game control – 48 px</h2>
+
+<div class="samples">
+
+    <div class="sample">
+        <div class="new-game">
+            <img src="../../../src/assets/icons/game/smiley-happy.svg" alt="Happy">
+        </div>
+        <span>Ready / In Progress</span>
+    </div>
+
+    <div class="sample">
+        <div class="new-game">
+            <img src="../../../src/assets/icons/game/smiley-won.svg" alt="Won">
+        </div>
+        <span>Won</span>
+    </div>
+
+    <div class="sample">
+        <div class="new-game">
+            <img src="../../../src/assets/icons/game/smiley-lost.svg" alt="Lost">
+        </div>
+        <span>Lost</span>
+    </div>
+
+</div>
+
+</body>
+</html>
