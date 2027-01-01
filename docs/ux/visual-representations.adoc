@@ -178,6 +178,24 @@ Revealed cells shall have a flat appearance.
 
 These values represent the initial visual baseline and may be refined during visual evaluation and implementation.
 
+=== Cell Scaling
+
+The default cell dimensions shall be 32 x 32 pixels.
+
+When the available viewport cannot accommodate the game
+board, cells shall scale down proportionally to a minimum
+of 24 x 24 pixels.
+
+Cell content shall scale proportionally with cell dimensions.
+
+If the interface cannot fit within the available viewport
+at the minimum cell size, scrolling shall be permitted.
+
+No additional warnings or gameplay restrictions are required.
+
+The practical usability of scaled cells shall be validated
+during implementation.
+
 == 9. Cell Representation Overview
 
 [cols="2,1,3",options="header"]

@@ -1,0 +1,176 @@
+= Interaction Feedback and Game-State Communication
+:revnumber: 0.1
+:revdate: 2027-01-01
+:status: Approved
+
+== 1. Purpose
+
+This document defines how the application communicates
+player actions, invalid interactions and game-state changes.
+
+It complements the UX Design Review and the Visual
+Representation of Game Elements specification.
+
+== 2. General Principles
+
+* Feedback shall be immediate, clear and context-specific.
+* Feedback shall not unnecessarily interrupt gameplay.
+* Visual feedback shall not delay subsequent valid actions.
+* Routine gameplay actions shall not trigger dialogs or
+  textual notifications.
+* The application shall not provide sound feedback.
+* Gameplay state changes shall not be animated.
+
+== 3. Valid Gameplay Actions
+
+[cols="2,3",options="header"]
+|===
+|Action
+|Feedback
+
+|Reveal a numbered cell
+|The cell becomes flat and displays the corresponding digit.
+
+|Reveal an empty cell
+|All cells affected by the flood-reveal mechanism become
+visible immediately.
+
+|Place a flag
+|The flag appears and the remaining-flags counter decreases.
+
+|Remove a flag
+|The flag disappears and the remaining-flags counter increases.
+|===
+
+All affected visual elements shall update without intentional
+delay or animation.
+
+== 4. Invalid Gameplay Actions
+
+[cols="2,3",options="header"]
+|===
+|Action
+|Feedback
+
+|Attempt to reveal a flagged cell
+|The affected cell briefly flashes.
+
+|Attempt to place a flag when no flags remain
+|The remaining-flags counter briefly flashes.
+
+|Interact with a revealed cell
+|No feedback or state change.
+
+|Attempt gameplay after game completion
+|No feedback or state change.
+|===
+
+=== Flash Feedback
+
+Flash feedback shall consist of a single brief red-tinted
+highlight.
+
+The initial duration shall be approximately 600 milliseconds.
+
+Only the affected element shall be highlighted.
+
+Repeated invalid actions affecting the same element shall
+restart the highlight duration rather than queue additional
+visual effects.
+
+Flash feedback shall not:
+
+* Change the underlying game state.
+* Pause the timer.
+* Prevent subsequent valid actions.
+* Display an error message.
+* Produce sound.
+* Cause repeated blinking.
+
+The precise colour and duration may be refined during
+implementation.
+
+== 5. Mouse Interaction Feedback
+
+=== Hover State
+
+Interactive cells may display a subtle background highlight
+when hovered over.
+
+This feedback is provisional and shall be evaluated during
+implementation.
+
+It may be removed if it proves distracting.
+
+=== Pressed State
+
+An eligible cell shall display a temporary depressed
+appearance while the mouse button is held down over it.
+
+The depressed appearance shall be achieved by reversing
+the cell bevel.
+
+Revealed cells and cells on a completed board shall not
+provide pressed-state feedback.
+
+=== Action Completion
+
+A reveal action shall be performed when the mouse button
+is pressed and released on the same eligible cell.
+
+If the mouse button is released over a different cell or
+outside the original cell, the reveal action shall be
+cancelled.
+
+== 6. Game-State Communication
+
+[cols="1,3",options="header"]
+|===
+|State
+|Visual communication
+
+|Ready
+|Covered board, happy smiley and timer displaying 0:00.
+
+|In Progress
+|Happy smiley, running timer and evolving board state.
+
+|Won
+|Winning smiley, stopped timer, all non-mine cells revealed
+and remaining mines automatically flagged.
+
+|Lost
+|Defeated smiley, stopped timer, all mines revealed,
+triggered mine highlighted and incorrect flags identified.
+|===
+
+Game-state changes shall be reflected immediately.
+
+No additional textual game-state indicator shall be required.
+
+Victory and defeat shall not trigger dedicated result dialogs.
+
+A qualifying victory shall trigger the high-score name-entry
+dialog in accordance with the high-score requirements.
+
+== 7. Modal Interaction
+
+While a modal dialog is open:
+
+* The underlying interface shall be unavailable for interaction.
+* Underlying controls shall not provide hover or pressed feedback.
+* An active game timer shall be paused.
+
+Detailed dialog content, actions and dismissal behaviour
+shall be defined in the interaction dialog specification.
+
+== 8. Outstanding Validation
+
+The following aspects shall be evaluated during implementation:
+
+* Practical usefulness of hover feedback.
+* Clarity and duration of invalid-action highlights.
+* Consistency of pressed-state feedback.
+* Correct cancellation of incomplete mouse interactions.
+* Immediate and consistent communication of game-state changes.
+* Absence of unintended gameplay interruptions.
