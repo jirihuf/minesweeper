@@ -174,3 +174,66 @@ The following aspects shall be evaluated during implementation:
 * Correct cancellation of incomplete mouse interactions.
 * Immediate and consistent communication of game-state changes.
 * Absence of unintended gameplay interruptions.
+
+
+== 9. Supplementary Interaction Rules
+
+The following rules were established during the final review of interaction flows and feedback mechanisms.
+
+=== Repeated Difficulty Selection
+
+Selecting the currently active difficulty shall have no effect, regardless of the current game state.
+
+The action shall not:
+
+* Restart the game.
+* Display a confirmation dialog.
+* Reset or otherwise affect the timer.
+* Modify the game board or its state.
+
+=== Browser Context Menu
+
+The native browser context menu shall be suppressed within the game board, regardless of the game state or the state of individual cells.
+
+Standard browser context menu behaviour shall remain unaffected outside the game board.
+
+=== Page Departure Protection
+
+The application shall request native browser confirmation when leaving or reloading the page would result in the loss of:
+
+* An active game.
+* A qualifying high-score result that has not yet been saved or explicitly discarded.
+
+The protection shall apply regardless of whether a modal dialog is currently open.
+
+Native browser confirmation shall not be requested when neither of these conditions applies.
+
+The application shall use the browser's native `beforeunload` mechanism, subject to browser-specific limitations.
+
+The corresponding event listener shall only be registered while departure protection is required.
+
+The wording, appearance, and availability of the confirmation are controlled by the browser.
+
+=== Timer Continuity
+
+The application shall not provide a dedicated pause control.
+
+During an active game, the timer shall pause when any of the following application dialogs is opened:
+
+* Restart confirmation.
+* Difficulty change confirmation.
+* High Scores.
+* Exceptional error dialog.
+
+The following events shall not independently pause the timer:
+
+* Switching browser tabs.
+* Minimizing the browser window.
+* Losing browser window focus.
+* The application becoming hidden.
+
+Elapsed time calculation shall remain accurate even when the browser throttles background execution.
+
+=== Requirements Reconciliation
+
+The supplementary rules shall be considered during the requirements reconciliation at the conclusion of the UX and Interface Design epic.
