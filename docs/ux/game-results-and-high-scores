@@ -1,0 +1,122 @@
+
+= Game Results and High Scores
+:revnumber: 0.1
+:revdate: 2027-01-02
+:toc:
+
+== 1. Purpose
+
+This document defines the presentation of game results, high-score qualification, result recording, and leaderboard presentation.
+
+== 2. Game Result Presentation
+
+Game results shall be communicated directly through the main game interface.
+
+No dedicated victory or defeat dialog shall be displayed.
+
+The completed game board shall remain visible and unavailable for further gameplay interactions.
+
+=== Victory
+
+* The timer shall retain the final completion time.
+* All remaining mines shall be automatically flagged.
+* The remaining flags counter shall display zero.
+* The New Game button shall display the victory smiley.
+* A high-score name-entry dialog shall be displayed only if the result qualifies.
+
+=== Defeat
+
+* The timer shall retain its value at the moment of defeat.
+* The remaining flags counter shall retain its value at the moment of defeat.
+* All mines shall be exposed.
+* The mine responsible for the defeat shall be visually distinguished.
+* Incorrectly placed flags shall be marked.
+* The New Game button shall display the defeat smiley.
+
+== 3. High-Score Qualification
+
+* Each difficulty shall have an independent top-ten leaderboard.
+* Only winning games shall qualify.
+* Results shall be ranked by completion time in ascending order.
+* Results with identical completion times shall be ranked with the more recent result first.
+* Multiple results from the same player shall be permitted.
+* When fewer than ten results exist, any winning result shall qualify.
+* When ten results exist, a winning result shall qualify if its completion time is faster than or equal to the tenth-ranked result.
+
+== 4. Result Recording
+
+A qualifying result shall remain pending until the player explicitly saves or discards it.
+
+* Saving with a name shall record a named result.
+* Saving without a name shall record an anonymous result.
+* Cancelling the name-entry dialog shall discard the pending result.
+* Existing leaderboard entries shall not be modified until the new result is successfully saved.
+* Results falling outside the top ten after insertion shall be removed.
+
+== 5. Player Name Handling
+
+* Player names shall be optional.
+* Player names shall not exceed 35 characters.
+* Leading and trailing whitespace shall be removed using the standard JavaScript `trim()` method.
+* Internal whitespace shall be preserved.
+* Names containing only whitespace shall be treated as empty names.
+* Capitalization, accented characters, and legitimate punctuation shall be preserved.
+* Player names shall be rendered as literal text rather than interpreted as markup or executable code.
+
+Name length and data type validation shall be enforced independently of the input field.
+
+Unexpected or invalid input shall be handled safely.
+
+== 6. High-Score Presentation
+
+* Only the leaderboard corresponding to the current difficulty shall be displayed.
+* Ten ranking positions shall always be visible.
+* Rank values shall be centre-aligned.
+* Player names shall be left-aligned.
+* Completion times shall be right-aligned.
+* Column headings shall follow the alignment of their respective values.
+* Completion times shall use the M:SS format.
+* Anonymous results shall display _Anonymous_ in italics.
+* Unoccupied player and time fields shall display dashes.
+* Alternating row background colours shall improve readability.
+* Player names exceeding the available column width shall be visually truncated using an ellipsis.
+* A tooltip shall provide the validated full name when hovering over a truncated name.
+* Tooltip dimensions and content shall be bounded to prevent layout disruption.
+
+== 7. Successful Result Recording
+
+After successfully saving a qualifying result, the application shall automatically open the High Scores dialog for the current difficulty.
+
+The newly saved result shall be visually highlighted using:
+
+* A subtle background colour.
+* Bold text.
+
+The highlight shall identify the individual newly saved result, independently of its player name and completion time.
+
+The highlight shall remain visible until the dialog is closed.
+
+Subsequent manual openings of the High Scores dialog shall not display the highlight.
+
+No additional success notification or animation shall be displayed.
+
+If saving fails, the corresponding error-handling mechanism shall apply instead.
+
+== 8. Defensive Input Validation
+
+The application shall not rely exclusively on user interface restrictions to ensure data validity.
+
+Input validation shall also be performed at the application and persistence levels.
+
+Unexpected input, including excessively long strings, invalid data types, and malformed stored data, shall be handled without crashing the application or disrupting its layout.
+
+Readable standard language mechanisms shall be preferred over unnecessarily complex regular expressions.
+
+Boundary conditions and invalid input scenarios shall be considered during implementation and automated testing.
+
+== 9. Related Documentation
+
+* link:design-review.adoc[UX Design Review]
+* link:visual-representation.adoc[Visual Representation]
+* link:interaction-feedback.adoc[Interaction Feedback]
+* link:interaction-dialogs.adoc[Interaction Dialogs and Messages]
