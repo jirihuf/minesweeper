@@ -1,0 +1,340 @@
+
+= Interaction Dialogs and Messages
+:revnumber: 0.1
+:revdate: 2027-01-02
+:toc:
+
+== 1. Purpose
+
+This document defines the wording, presentation, and behaviour of interaction dialogs, tooltips, and exceptional error messages.
+
+It complements the existing UX documentation and wireframes. Where differences exist, the decisions recorded in this document supersede the corresponding wireframe details.
+
+== 2. General Design Principles
+
+* Messages shall be concise, clear, and written in plain language.
+* Dialog titles shall communicate the purpose of the dialog.
+* Unnecessary explanations and repetition shall be avoided.
+* Awkward text wrapping, particularly isolated words on the final line, shall be avoided.
+* Dialogs shall follow a consistent visual structure.
+* Action buttons shall use descriptive labels accompanied by appropriate icons.
+* Action buttons shall have equal visual prominence.
+* Technical terminology shall not be exposed to the player unnecessarily.
+
+== 3. Common Dialog Behaviour
+
+* Dialogs shall be modal and displayed over a dimmed background.
+* The underlying game interface shall be unavailable while a dialog is open.
+* Clicking outside a dialog shall have no effect.
+* Opening a dialog during an active game shall pause the timer.
+* Closing a dialog without abandoning the active game shall resume the timer.
+* Confirmation dialogs shall initially focus the Cancel button.
+* Escape shall perform the corresponding cancellation or closing action.
+* No additional close button shall be displayed in the upper-right corner.
+
+== 4. Restart Confirmation
+
+=== Trigger
+
+The player activates the New Game button while a game is in progress.
+
+=== Content
+
+[cols="1,3",options="header"]
+|===
+|Element |Content
+
+|Title
+|Restart game?
+
+|Message
+|Your current progress will be lost.
+
+|Cancellation button
+|Cancel
+
+|Confirmation button
+|Restart
+|===
+
+=== Actions
+
+* Cancel or Escape closes the dialog and resumes the current game.
+* Restart discards the current game and initializes a new game at the current difficulty.
+
+== 5. Difficulty Change Confirmation
+
+=== Trigger
+
+The player selects a different difficulty while a game is in progress.
+
+=== Content
+
+[cols="1,3",options="header"]
+|===
+|Element |Content
+
+|Title
+|Switch to <difficulty>?
+
+|Message
+|Your current progress will be lost.
+
+|Cancellation button
+|Cancel
+
+|Confirmation button
+|Change difficulty
+|===
+
+The title shall dynamically reflect the requested difficulty:
+
+* Switch to Beginner?
+* Switch to Intermediate?
+* Switch to Expert?
+
+=== Actions
+
+* Cancel or Escape closes the dialog and resumes the current game without changing its difficulty.
+* Change difficulty discards the current game and initializes a new game at the requested difficulty.
+
+== 6. High Scores Dialog
+
+=== Trigger
+
+The player activates the High Scores button.
+
+The dialog shall be accessible in all game states.
+
+=== Content
+
+[cols="1,3",options="header"]
+|===
+|Element |Content
+
+|Title
+|High scores – <difficulty>
+
+|First column heading
+|Rank
+
+|Second column heading
+|Player
+
+|Third column heading
+|Time
+
+|Closing button
+|Close
+|===
+
+The title shall reflect the currently selected difficulty.
+
+=== Presentation
+
+* Ten ranking positions shall always be displayed.
+* Unoccupied player and time fields shall display a dash.
+* Anonymous player names shall be displayed as _Anonymous_.
+* Completion times shall use the M:SS format.
+* Rank values shall be centre-aligned.
+* Player names shall be left-aligned.
+* Completion times shall be right-aligned.
+* Column headings shall follow the alignment of their respective values.
+* No additional introductory text or empty-state message shall be displayed.
+
+=== Actions
+
+* Close or Escape closes the dialog.
+* If a game was in progress before opening the dialog, it shall resume.
+
+== 7. High-Score Name-Entry Dialog
+
+=== Trigger
+
+The player wins a game with a completion time that qualifies for the high scores.
+
+=== Content
+
+[cols="1,3",options="header"]
+|===
+|Element |Content
+
+|Title
+|New high score!
+
+|Difficulty label
+|Difficulty
+
+|Time label
+|Your time
+
+|Input label
+|Player name (optional)
+
+|Cancellation button
+|Cancel
+
+|Confirmation button
+|Save
+|===
+
+=== Presentation
+
+The difficulty and completion time shall be presented as separate labelled values rather than as an explanatory sentence.
+
+Example:
+
+[cols="1,1",frame=none,grid=none]
+|===
+|Difficulty |*Beginner*
+|Your time |*0:58*
+|===
+
+* Completion time shall use the M:SS format.
+* The player name input shall initially be empty.
+* Player name entry shall be optional.
+* Player names shall be limited to 35 characters.
+
+=== Actions
+
+* Save with a player name records the result under the entered name.
+* Save without a player name records an anonymous result.
+* Cancel or Escape discards the qualifying result without saving it.
+* No additional confirmation shall be required when discarding the result.
+
+== 8. Dialog Action Icons
+
+The following Lucide icons shall accompany dialog action labels.
+
+[cols="1,1",options="header"]
+|===
+|Action |Icon asset
+
+|Cancel
+|`x.svg`
+
+|Close
+|`x.svg`
+
+|Restart
+|`rotate-cw.svg`
+
+|Change difficulty
+|`arrow-left-right.svg`
+
+|Save
+|`check.svg`
+|===
+
+Icons shall be positioned to the left of their corresponding action labels.
+
+== 9. Tooltips
+
+Tooltips shall provide concise descriptions of interface elements whose purpose is not communicated through a visible text label.
+
+[cols="1,1",options="header"]
+|===
+|Interface element |Tooltip
+
+|New Game button
+|New game
+
+|Remaining flags counter
+|Remaining flags
+
+|Timer
+|Elapsed time
+
+|High Scores button
+|High scores
+|===
+
+=== Behaviour
+
+* Tooltip wording shall remain consistent across game states.
+* Difficulty selection buttons shall not display tooltips.
+* Individual game board cells shall not display tooltips.
+* Tooltips shall not interrupt gameplay or pause the timer.
+* Tooltips shall not be displayed for underlying interface elements while a modal dialog is open.
+
+== 10. Exceptional Error Messages
+
+Technical failures affecting high-score persistence shall be communicated through dedicated error dialogs.
+
+These messages shall describe the failed operation without exposing unnecessary technical details or speculating about the cause.
+
+=== 10.1. High Scores Loading Failure
+
+Displayed when previously stored high scores cannot be accessed or processed.
+
+Possible causes include:
+
+* Inaccessible browser storage.
+* Corrupted stored data.
+* An incompatible stored data structure.
+
+[cols="1,3",options="header"]
+|===
+|Element |Content
+
+|Title
+|Unable to load high scores
+
+|Message
+|Your saved high scores could not be loaded.
+
+|Closing button
+|Close
+|===
+
+The absence of previously stored high scores shall not be treated as an error.
+
+=== 10.2. High Score Saving Failure
+
+Displayed when an attempt to save a qualifying high score fails.
+
+Possible causes include:
+
+* Browser storage restrictions.
+* Exceeded storage quota.
+* Other storage operation failures.
+
+[cols="1,3",options="header"]
+|===
+|Element |Content
+
+|Title
+|Unable to save high score
+
+|Message
+|Your high score could not be saved.
+
+|Closing button
+|Close
+|===
+
+=== 10.3. Error Handling Principles
+
+* Storage failures shall not prevent normal gameplay.
+* Error messages shall not be displayed repeatedly during routine gameplay.
+* Technical error details shall be available in the browser console for troubleshooting.
+* Error handling shall distinguish between missing, inaccessible, and invalid stored data.
+* Closing an error dialog shall allow the player to continue using the application.
+
+== 11. Implementation Considerations
+
+The following details shall be refined during implementation:
+
+* Exact dialog dimensions and spacing.
+* Text wrapping and layout behaviour.
+* Tooltip appearance, positioning, and display delay.
+* Technical detection and handling of storage failures.
+* Error dialog integration with the high-score workflow.
+
+Storage failure scenarios shall be considered when implementing automated tests.
+
+== 12. Related Documentation
+
+* link:design-review.adoc[UX Design Review]
+* link:visual-representation.adoc[Visual Representation]
+* link:interaction-feedback.adoc[Interaction Feedback]
