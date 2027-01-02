@@ -120,3 +120,73 @@ Boundary conditions and invalid input scenarios shall be considered during imple
 * link:visual-representation.adoc[Visual Representation]
 * link:interaction-feedback.adoc[Interaction Feedback]
 * link:interaction-dialogs.adoc[Interaction Dialogs and Messages]
+
+
+== 10. High Scores Interface Design
+
+=== Dialog Layout
+
+The High Scores dialog shall maintain consistent dimensions across all difficulties and regardless of the number of recorded results.
+
+The original wireframe dimensions shall serve as the initial implementation reference:
+
+* Dialog width: 440 px.
+* Internal padding: 24 px.
+* Table width: 392 px.
+* Table row height: 32 px.
+
+Exact dimensions may be refined during implementation.
+
+No dedicated responsive scaling mechanism shall be introduced for the dialog.
+
+=== Table Layout
+
+The following column widths shall serve as initial implementation values:
+
+[cols="2,1,2",options="header"]
+|===
+|Column |Width |Alignment
+
+|Rank
+|64 px
+|Centre
+
+|Player
+|232 px
+|Left
+
+|Time
+|96 px
+|Right
+|===
+
+The Rank and Time columns shall maintain stable widths.
+
+The Player column shall occupy the remaining available table width.
+
+Long player names shall not alter column widths or row heights.
+
+The table shall maintain consistent dimensions regardless of its contents.
+
+=== Newly Saved Result Highlight
+
+The newly saved result shall be distinguished using:
+
+* A soft yellow background, initially `#FFF2CD`.
+* Bold text across all columns.
+* Unchanged text colour.
+* Highlighting across the entire row.
+
+The highlight shall not alter row dimensions or introduce animation.
+
+The exact background colour shall be evaluated during implementation.
+
+=== Interface Simplicity
+
+The High Scores dialog shall contain only:
+
+* A title identifying the current difficulty.
+* The high-score table.
+* A Close button.
+
+No additional difficulty selection, sorting, searching, pagination, or leaderboard reset controls shall be provided.
