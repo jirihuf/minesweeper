@@ -190,3 +190,63 @@ The High Scores dialog shall contain only:
 * A Close button.
 
 No additional difficulty selection, sorting, searching, pagination, or leaderboard reset controls shall be provided.
+
+
+== 11. Result Workflow Validation
+
+The following scenarios were reviewed and validated at the design level:
+
+* Defeat.
+* Victory without high-score qualification.
+* Victory with successful high-score recording.
+* Victory with cancelled high-score recording.
+* High-score loading and saving failures.
+
+=== Duplicate Recording Protection
+
+A single qualifying victory shall produce at most one saved high-score entry.
+
+Repeated activation of the Save action shall not create duplicate entries for the same victory.
+
+Separate victories with identical player names and completion times shall remain valid independent results.
+
+=== Result Cancellation
+
+Cancelling a pending high-score result shall permanently discard that result.
+
+No mechanism for recovering the discarded result or reopening its name-entry dialog shall be provided.
+
+=== Saving Failure Recovery
+
+If saving a qualifying result fails:
+
+* The corresponding error dialog shall be displayed.
+* The qualifying result shall remain pending.
+* The entered player name shall be preserved.
+* Closing the error dialog shall return the player to the name-entry dialog.
+* The player shall be able to retry saving or explicitly discard the result.
+* Browser departure protection shall remain active.
+
+=== Loading Failure During Qualification
+
+The application shall attempt to access the relevant leaderboard when evaluating a winning result for qualification.
+
+If the leaderboard cannot be loaded:
+
+* The corresponding error dialog shall be displayed.
+* High-score qualification shall not proceed.
+* The completed game shall remain a victory.
+* No high-score result shall be recorded.
+* Existing stored results shall not be automatically deleted or overwritten.
+
+Unavailable or invalid leaderboard data shall not be treated as an empty leaderboard.
+
+The inability to record a potentially qualifying result when the existing leaderboard is unavailable is an accepted limitation of the initial release.
+
+No deferred qualification or pending-result recovery mechanism shall be implemented.
+
+=== Validation Scope
+
+This review constitutes design-level validation.
+
+The corresponding behaviour shall be verified through implementation testing.
